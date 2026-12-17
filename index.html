@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celestial Divyansh — Offline Vedic Kundali &amp; Astrology Sanctuary</title>
+  <meta name="description" content="Generate your complete offline Vedic Kundali on Celestial Divyansh — Lahiri Ayanamsa, D1, D9, Bhava Chalit, KP, Vimshottari Dasha, 7 Chara Karakas, Sade Sati, and personalized readings." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root {
+      --bg-color: #F4F1F8;
+      --card-bg: rgba(252, 252, 252, 0.94);
+      --card-solid: #FCFCFC;
+      --card-border: rgba(47, 18, 48, 0.14);
+      --input-bg: #FFFFFF;
+      --text-primary: #2F1230;
+      --text-secondary: #76697A;
+      --accent-color: #C99C27;
+      --accent-hover: #b0871e;
+      --accent-glow: rgba(201, 156, 39, 0.22);
+      --chart-bg: #FFFFFF;
+      --chart-line: #2F1230;
+      --chart-sign: #555555;
+      --chart-planet: #000000;
+      --font-heading: 'Cinzel', Georgia, serif;
+      --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+    }
+
+    body.dark-theme {
+      --bg-color: #120917;
+      --card-bg: rgba(26, 17, 34, 0.9);
+      --card-solid: #1a1122;
+      --card-border: rgba(201, 156, 39, 0.24);
+      --input-bg: #140c1b;
+      --text-primary: #F8F3EF;
+      --text-secondary: #b5aab8;
+      --accent-color: #e5b94c;
+      --accent-hover: #f3cb69;
+      --accent-glow: rgba(229, 185, 76, 0.28);
+      --chart-bg: #0f0815;
+      --chart-line: #e5b94c;
+      --chart-sign: #b5aab8;
+      --chart-planet: #F8F3EF;
+    }
+
+    .cd-hero-compact {
+      text-align: center;
+      padding: 6.5rem 1.5rem 2rem;
+      background: radial-gradient(circle at top center, var(--accent-glow) 0%, transparent 65%);
+    }
+    .cd-hero-compact .theme-toggle-wrapper { margin-bottom: 1.25rem; }
+    .cd-hero-compact .cosmic-toggle-btn { width: 96px; height: 96px; }
+    .cd-hero-compact .cosmic-icon { width: 60px; height: 60px; }
+    .cd-hero-compact .hero-title { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 0.6rem; }
+    .cd-hero-compact .hero-subtitle { font-size: clamp(0.9rem, 1.8vw, 1.05rem); margin-bottom: 0; max-width: 740px; }
+
+    .kundali-main-wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 5rem;
+    }
+
+    .k-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.1rem;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 28px rgba(47, 18, 48, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    body.dark-theme .k-card { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+
+    .k-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--accent-color);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.75rem;
+    }
+
+    .k-form-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 640px) { .k-form-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .k-form-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .k-field { display: flex; flex-direction: column; gap: 0.45rem; position: relative; }
+    .k-field label {
+      font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .k-field input, .k-field select {
+      background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-primary);
+      border-radius: 0.6rem; padding: 0.85rem 1rem; font-size: 0.95rem;
+      font-family: var(--font-body); outline: none; transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
+    }
+    .k-field input:focus, .k-field select:focus {
+      border-color: var(--accent-color); box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .city-dropdown {
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+      background: var(--card-solid); border: 1.5px solid var(--accent-color);
+      border-radius: 0.65rem; max-height: 240px; overflow-y: auto; z-index: 200;
+      box-shadow: 0 14px 32px rgba(47, 18, 48, 0.18); display: none;
+    }
+    body.dark-theme .city-dropdown { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7); }
+    .city-dropdown.open { display: block; }
+    .city-option {
+      padding: 0.7rem 1rem; cursor: pointer; border-bottom: 1px solid var(--card-border);
+      font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      color: var(--text-primary);
+    }
+    .city-option:last-child { border-bottom: none; }
+    .city-option:hover { background: var(--accent-glow); color: var(--accent-color); }
+    .city-meta { color: var(--text-secondary); font-size: 0.76rem; white-space: nowrap; }
+
+    .k-btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem; align-items: center; }
+    .k-btn {
+      padding: 0.8rem 1.6rem; border-radius: 100px; font-size: 0.88rem; font-weight: 600;
+      font-family: var(--font-heading); letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; border: 1px solid var(--card-border); background: var(--input-bg);
+      color: var(--text-primary); transition: all 0.25s; display: inline-flex;
+      align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+    }
+    .k-btn:hover { border-color: var(--accent-color); background: var(--accent-glow); transform: translateY(-2px); }
+    .k-btn-primary {
+      background: linear-gradient(135deg, #c99c27 0%, #e5be53 50%, #b5891c 100%);
+      color: #120917; border: none; box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .k-btn-primary:hover { filter: brightness(1.06); color: #120917; }
+    .k-btn-sm { padding: 0.5rem 1.1rem; font-size: 0.76rem; min-height: 36px; }
+
+    details.settings-box {
+      margin-top: 1.5rem; border: 1px solid var(--card-border); border-radius: 0.75rem;
+      background: var(--bg-color); padding: 0.9rem 1.25rem;
+    }
+    details.settings-box summary {
+      cursor: pointer; color: var(--accent-color); font-weight: 600; font-size: 0.88rem;
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+    }
+    details.settings-box summary::-webkit-details-marker { display: none; }
+    .settings-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1rem;
+      margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--card-border);
+    }
+    @media (min-width: 640px) { .settings-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .settings-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .msg-banner {
+      padding: 0.85rem 1.15rem; border-radius: 0.65rem; margin-bottom: 1.25rem;
+      font-size: 0.9rem; font-weight: 500; display: none;
+    }
+    .msg-banner.show { display: block; }
+    .msg-error { background: rgba(211, 47, 47, 0.12); border: 1px solid rgba(211, 47, 47, 0.45); color: #c62828; }
+    body.dark-theme .msg-error { color: #fca5a5; }
+    .msg-info { background: var(--accent-glow); border: 1px solid var(--accent-color); color: var(--text-primary); }
+
+    .recent-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+    .recent-chip {
+      background: var(--bg-color); border: 1px solid var(--card-border); border-radius: 999px;
+      padding: 0.45rem 0.95rem; font-size: 0.82rem; cursor: pointer; color: var(--text-primary);
+      display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;
+    }
+    .recent-chip:hover { border-color: var(--accent-color); background: var(--accent-glow); }
+
+    .result-topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; margin-bottom: 1.25rem; padding: 1.25rem 1.5rem;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1rem;
+    }
+    .native-info h2 { color: var(--accent-color); font-size: 1.45rem; margin-bottom: 0.2rem; }
+    .native-meta { color: var(--text-secondary); font-size: 0.85rem; }
+
+    .k-nav-tabs { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1.25rem; }
+    .k-nav-tab {
+      flex: 0 0 auto; padding: 0.65rem 1.25rem; border-radius: 999px;
+      border: 1px solid var(--card-border); background: var(--card-bg);
+      color: var(--text-secondary); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .k-nav-tab.active, .k-nav-tab:hover {
+      color: #120917; background: linear-gradient(135deg, #c99c27, #e5be53); border-color: var(--accent-color);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
+    .stat-card {
+      background: var(--bg-color); border: 1px solid var(--card-border);
+      border-radius: 0.75rem; padding: 1rem 1.1rem;
+    }
+    .stat-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+    .stat-value { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--accent-color); margin: 0.3rem 0; }
+    .stat-note { font-size: 0.86rem; color: var(--text-primary); line-height: 1.65; }
+
+    .panchang-strip {
+      display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.9rem 1.15rem;
+      background: var(--accent-glow); border: 1px solid var(--accent-color);
+      border-radius: 0.75rem; font-size: 0.85rem;
+    }
+    .panchang-item strong { color: var(--accent-color); }
+
+    .chart-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .chart-tab {
+      padding: 0.55rem 1.1rem; border-radius: 0.6rem; border: 1px solid var(--card-border);
+      background: var(--bg-color); color: var(--text-secondary); cursor: pointer; font-size: 0.84rem; font-weight: 600;
+    }
+    .chart-tab.active { background: var(--accent-glow); color: var(--accent-color); border-color: var(--accent-color); }
+
+    .chart-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
+    @media (min-width: 860px) { .chart-layout { grid-template-columns: minmax(320px, 460px) 1fr; } }
+
+    .svg-wrap {
+      width: 100%; max-width: 460px; margin: 0 auto;
+      background: var(--chart-bg); border: 1.5px solid var(--accent-color);
+      border-radius: 0.75rem; padding: 10px;
+    }
+    .kundali-svg { width: 100%; height: auto; display: block; user-select: none; stroke: none !important; }
+    .kundali-svg text { stroke: none !important; fill: #000000 !important; font-family: var(--font-body); }
+    body.dark-theme .kundali-svg text { stroke: none !important; fill: #F8F3EF !important; }
+    .planet-click { cursor: pointer; transition: opacity 0.15s; }
+    .planet-click:hover { opacity: 0.65; }
+    .planet-static { cursor: default; pointer-events: none; }
+    .yoga-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+    .dosha-summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.85rem; margin-bottom: 1.5rem; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--card-border); border-radius: 0.75rem; }
+    .k-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    .k-table th, .k-table td { padding: 0.75rem 0.9rem; text-align: left; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    .k-table th {
+      background: var(--accent-glow); color: var(--accent-color); font-weight: 700;
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+    }
+    .k-table tr:hover td { background: var(--accent-glow); }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem;
+      font-weight: 600; margin: 2px 3px 2px 0; border: 1px solid var(--card-border); white-space: nowrap;
+    }
+    .b-exalt { background: rgba(46, 125, 50, 0.12); color: #2e7d32; border-color: rgba(46, 125, 50, 0.35); }
+    .b-debil { background: rgba(198, 40, 40, 0.12); color: #c62828; border-color: rgba(198, 40, 40, 0.35); }
+    .b-own { background: var(--accent-glow); color: var(--accent-color); border-color: var(--accent-color); }
+    .b-friend { background: rgba(2, 136, 209, 0.12); color: #0277bd; border-color: rgba(2, 136, 209, 0.35); }
+    .b-neutral { background: rgba(118, 105, 122, 0.12); color: var(--text-secondary); }
+    .b-enemy { background: rgba(230, 81, 0, 0.12); color: #e65100; border-color: rgba(230, 81, 0, 0.35); }
+    .b-retro { background: rgba(123, 31, 162, 0.12); color: #7b1fa2; border-color: rgba(123, 31, 162, 0.35); }
+    .b-combust { background: rgba(245, 124, 0, 0.15); color: #ef6c00; border-color: rgba(245, 124, 0, 0.4); }
+    .b-varg { background: rgba(0, 131, 143, 0.12); color: #00838f; border-color: rgba(0, 131, 143, 0.35); }
+    .b-sandhi { background: rgba(194, 24, 91, 0.12); color: #c2185b; border-color: rgba(194, 24, 91, 0.35); }
+    body.dark-theme .b-exalt { color: #6ee7b7; }
+    body.dark-theme .b-debil { color: #fca5a5; }
+    body.dark-theme .b-friend { color: #93c5fd; }
+    body.dark-theme .b-enemy { color: #fdba74; }
+    body.dark-theme .b-retro { color: #d8b4fe; }
+    body.dark-theme .b-combust { color: #fde68a; }
+    body.dark-theme .b-varg { color: #67e8f9; }
+    body.dark-theme .b-sandhi { color: #f9a8d4; }
+
+    .karaka-list { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+    .karaka-card {
+      display: grid; grid-template-columns: 54px 1fr; gap: 1rem;
+      background: var(--bg-color); border: 1px solid var(--card-border);
+      border-radius: 0.75rem; padding: 1rem 1.15rem; align-items: start;
+    }
+    .karaka-rank {
+      width: 50px; height: 50px; border-radius: 50%; background: var(--accent-glow);
+      border: 1.5px solid var(--accent-color); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: var(--accent-color); font-weight: 700; font-size: 0.8rem;
+    }
+
+    .progress-track { width: 100%; height: 8px; background: var(--card-border); border-radius: 999px; overflow: hidden; margin: 0.5rem 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #b0871e, #e5be53); border-radius: 999px; }
+
+    .dasha-acc { border: 1px solid var(--card-border); border-radius: 0.75rem; margin-bottom: 0.6rem; background: var(--bg-color); overflow: hidden; }
+    .dasha-acc-head { padding: 0.85rem 1.1rem; cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; }
+    .dasha-acc-head:hover { background: var(--accent-glow); }
+    .dasha-acc-head.current { border-left: 4px solid var(--accent-color); background: var(--accent-glow); }
+    .dasha-acc-body { display: none; padding: 0.9rem 1.1rem 1.1rem; border-top: 1px solid var(--card-border); }
+    .dasha-acc.open .dasha-acc-body { display: block; }
+    .ad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem; }
+    .ad-card { background: var(--card-solid); border: 1px solid var(--card-border); border-radius: 0.5rem; padding: 0.65rem 0.8rem; cursor: pointer; font-size: 0.82rem; }
+    .ad-card:hover, .ad-card.current { border-color: var(--accent-color); background: var(--accent-glow); }
+    .pd-box { margin-top: 0.85rem; padding: 0.85rem; background: var(--card-solid); border: 1px solid var(--accent-color); border-radius: 0.5rem; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(18, 9, 23, 0.75);
+      display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 2000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card-solid); border: 1.5px solid var(--accent-color); border-radius: 1rem;
+      max-width: 620px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .remedy-list { margin: 0.5rem 0 0 1.25rem; font-size: 0.86rem; color: var(--text-primary); line-height: 1.65; }
+    .remedy-list li { margin-bottom: 0.35rem; }
+
+    .disclosure {
+      font-size: 0.8rem; color: var(--text-secondary); background: var(--card-bg);
+      border: 1px dashed var(--accent-color); border-radius: 0.75rem; padding: 0.9rem 1.15rem; margin-top: 1.5rem;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header>
+    <a href="index.html" class="logo-container">
+      <div class="logo-img-wrapper">
+        <img src="assets/logo.jpg" alt="Celestial Divyansh Logo" class="site-logo-img" onerror="handleImageError(this, 'assets/logo')" />
+        <svg class="logo-icon-svg image-fallback-svg" viewBox="0 0 100 100" style="display: none;">
+          <circle cx="50" cy="50" r="40" stroke-dasharray="2,2" />
+          <circle cx="50" cy="50" r="28" />
+          <polygon points="50,15 54,32 70,30 57,41 68,57 50,47 32,57 43,41 30,30 46,32" />
+          <circle cx="50" cy="50" r="4" fill="currentColor" />
+        </svg>
+      </div>
+      <h1 class="logo-text">Celestial <span>Divyansh</span></h1>
+    </a>
+
+    <nav id="navbar-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="rashi.html" class="nav-link">Rashis</a>
+      <a href="grahas.html" class="nav-link">Grahas</a>
+      <a href="upgrah.html" class="nav-link">Upgrah</a>
+      <a href="bhavas.html" class="nav-link">Bhavas</a>
+      <a href="nakshatras.html" class="nav-link">Nakshatras</a>
+      <a href="numerology.html" class="nav-link">Numerology</a>
+      <a href="reviews.html" class="nav-link">About &amp; Reviews</a>
+    </nav>
+
+    <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="page-home" class="page-view active">
+    <section class="cd-hero-compact">
+      <div class="theme-toggle-wrapper">
+        <button class="cosmic-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme Mode" title="Toggle Light / Dark Mode">
+          <svg class="cosmic-icon sun-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="18" fill="none" stroke-width="2" />
+            <circle cx="50" cy="50" r="12" fill="currentColor" opacity="0.12" />
+            <line x1="50" y1="8" x2="50" y2="18" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="50" y1="82" x2="50" y2="92" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="8" y1="50" x2="18" y2="50" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="82" y1="50" x2="92" y2="50" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="20.5" y1="20.5" x2="27.5" y2="27.5" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="72.5" y1="72.5" x2="79.5" y2="79.5" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="20.5" y1="79.5" x2="27.5" y2="72.5" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="72.5" y1="27.5" x2="79.5" y2="20.5" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="50" cy="50" r="23" stroke-width="0.5" stroke-dasharray="1,2" />
+          </svg>
+          <svg class="cosmic-icon moon-svg" viewBox="0 0 100 100">
+            <path d="M 60 25 A 28 28 0 1 0 75 60 A 22 22 0 1 1 60 25 Z" fill="none" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="42" cy="50" r="1.5" fill="currentColor" />
+            <circle cx="48" cy="38" r="1" fill="currentColor" />
+            <circle cx="34" cy="60" r="2" fill="currentColor" opacity="0.6" />
+            <polygon points="65,18 67,22 71,22 68,25 69,29 65,27 61,29 62,25 59,22 63,22" fill="currentColor" stroke="none" opacity="0.7" />
+          </svg>
+        </button>
+      </div>
+      <span class="eyebrow">100% Offline Sidereal Vedic Astrology</span>
+      <h2 class="hero-title">Generate Your <em>Kundali</em></h2>
+      <p class="hero-subtitle">Lahiri Ayanamsa • D1, D9, Bhava Chalit &amp; KP Charts • 7 Chara Karakas • Vimshottari Dasha • Sade Sati • Conjunctions &amp; Traditional Readings</p>
+    </section>
+
+    <div class="kundali-main-wrap">
+      <div id="globalMsg" class="msg-banner" role="alert"></div>
+
+      <!-- INPUT SECTION -->
+      <section id="inputSection" class="k-card">
+        <div class="k-card-title">
+          <span>Birth Details (Janma Vivaran)</span>
+          <span style="font-size:0.78rem; color:var(--text-secondary); font-family:var(--font-body); font-weight:500;">IST (Asia/Kolkata, UTC+5:30)</span>
+        </div>
+
+        <form id="birthForm" novalidate>
+          <div class="k-form-grid">
+            <div class="k-field">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" placeholder="e.g., Aarav Sharma" autocomplete="name" required />
+            </div>
+
+            <div class="k-field">
+              <label for="gender">Gender *</label>
+              <select id="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="k-field">
+              <label for="dob">Date of Birth (DD/MM/YYYY) *</label>
+              <input type="text" id="dob" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10" autocomplete="bday" required />
+            </div>
+
+            <div class="k-field">
+              <label for="tob">Exact Time of Birth (HH:MM:SS) *</label>
+              <input type="time" id="tob" step="1" required />
+            </div>
+
+            <div class="k-field">
+              <label for="citySearch">Birth City (105+ Indian Cities) *</label>
+              <input type="text" id="citySearch" placeholder="Type city name (e.g., Lucknow, Mumbai)..." autocomplete="off" required />
+              <div id="cityDropdown" class="city-dropdown"></div>
+            </div>
+
+            <div class="k-field">
+              <label for="stateInput">State / UT</label>
+              <input type="text" id="stateInput" placeholder="Auto-filled from city" />
+            </div>
+
+            <div class="k-field">
+              <label for="latInput">Latitude (°N) — Auto / Override</label>
+              <input type="number" id="latInput" step="0.0001" placeholder="e.g., 26.8467" />
+            </div>
+
+            <div class="k-field">
+              <label for="lonInput">Longitude (°E) — Auto / Override</label>
+              <input type="number" id="lonInput" step="0.0001" placeholder="e.g., 80.9462" />
+            </div>
+
+            <div class="k-field">
+              <label for="refDate">Reference Date (DD/MM/YYYY)</label>
+              <input type="text" id="refDate" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10" />
+            </div>
+          </div>
+
+          <details class="settings-box">
+            <summary>
+              <span>⚙ Calculation Settings (Ayanamsa, Nodes, Aspects, Combustion, Sandhi)</span>
+              <span style="font-size:0.78rem; color:var(--text-secondary);">Expand / Collapse</span>
+            </summary>
+            <div class="settings-grid">
+              <div class="k-field">
+                <label for="nodeType">Rahu / Ketu Node Type</label>
+                <select id="nodeType">
+                  <option value="mean" selected>Mean Node (Traditional Default)</option>
+                  <option value="true">True Node (Osculating)</option>
+                </select>
+              </div>
+              <div class="k-field">
+                <label for="nodeAspects">Rahu / Ketu Aspects</label>
+                <select id="nodeAspects">
+                  <option value="rahu-only" selected>Rahu: 5, 7, 9 | Ketu: None (Default)</option>
+                  <option value="5-7-9">Both Rahu &amp; Ketu: 5th, 7th, 9th</option>
+                  <option value="none">None (Strict Parashari)</option>
+                </select>
+              </div>
+              <div class="k-field">
+                <label for="kpAyanamsa">KP Chart Ayanamsa</label>
+                <select id="kpAyanamsa">
+                  <option value="kp" selected>KP (Krishnamurti) Ayanamsa</option>
+                  <option value="lahiri">Lahiri (Chitrapaksha) Ayanamsa</option>
+                </select>
+              </div>
+              <div class="k-field">
+                <label for="dashaYearLen">Vimshottari Year Length</label>
+                <select id="dashaYearLen">
+                  <option value="365.2425" selected>365.2425 days (Gregorian)</option>
+                  <option value="365.25">365.25 days (Julian)</option>
+                  <option value="360">360 days (Savana)</option>
+                </select>
+              </div>
+              <div class="k-field">
+                <label for="sandhiOrb">Sandhi Boundary (° from Sign Cusp)</label>
+                <input type="number" id="sandhiOrb" value="1.0" min="0.1" max="5" step="0.1" />
+              </div>
+              <div class="k-field">
+                <label for="refTime">Reference Time (IST)</label>
+                <input type="time" id="refTime" value="12:00" />
+              </div>
+              <div class="k-field"><label for="combMoon">Combustion Orb: Moon (°)</label><input type="number" id="combMoon" value="12" step="0.5" /></div>
+              <div class="k-field"><label for="combMars">Combustion Orb: Mars (°)</label><input type="number" id="combMars" value="17" step="0.5" /></div>
+              <div class="k-field">
+                <label>Combustion: Mercury D / R (°)</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="number" id="combMercD" value="14" step="0.5" title="Direct" />
+                  <input type="number" id="combMercR" value="12" step="0.5" title="Retrograde" />
+                </div>
+              </div>
+              <div class="k-field"><label for="combJup">Combustion Orb: Jupiter (°)</label><input type="number" id="combJup" value="11" step="0.5" /></div>
+              <div class="k-field">
+                <label>Combustion: Venus D / R (°)</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="number" id="combVenD" value="10" step="0.5" title="Direct" />
+                  <input type="number" id="combVenR" value="8" step="0.5" title="Retrograde" />
+                </div>
+              </div>
+              <div class="k-field"><label for="combSat">Combustion Orb: Saturn (°)</label><input type="number" id="combSat" value="15" step="0.5" /></div>
+            </div>
+          </details>
+
+          <div class="k-btn-row">
+            <button type="submit" class="k-btn k-btn-primary">✦ Generate Complete Kundali</button>
+          </div>
+        </form>
+
+        <div id="recentWrap" class="hidden" style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--card-border);">
+          <div style="font-size:0.76rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.06em;">Recent Local Charts</div>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+      </section>
+
+      <!-- RESULTS SECTION -->
+      <section id="resultSection" class="hidden">
+        <div class="result-topbar">
+          <div class="native-info">
+            <h2 id="resName">—</h2>
+            <div id="resMeta" class="native-meta">—</div>
+            <div id="resCalcTime" class="native-meta" style="font-size:0.78rem; color:var(--accent-color); margin-top:2px;">—</div>
+          </div>
+          <div class="k-btn-row" style="margin-top:0;">
+            <button type="button" id="editBtn" class="k-btn k-btn-sm">✎ Edit Details</button>
+          </div>
+        </div>
+
+        <nav class="k-nav-tabs" id="mainTabs" role="tablist">
+          <button class="k-nav-tab active" data-tab="tabOverview">Overview &amp; Charts</button>
+          <button class="k-nav-tab" data-tab="tabGrahas">9 Grahas &amp; Readings</button>
+          <button class="k-nav-tab" data-tab="tabConjunctions">Conjunctions</button>
+          <button class="k-nav-tab" data-tab="tabYogas">Yogas &amp; Doshas</button>
+          <button class="k-nav-tab" data-tab="tabKarakas">7 Chara Karakas</button>
+          <button class="k-nav-tab" data-tab="tabAspects">Planetary Aspects</button>
+          <button class="k-nav-tab" data-tab="tabDasha">Vimshottari Dasha</button>
+          <button class="k-nav-tab" data-tab="tabSadeSati">Sade Sati &amp; Dhaiya</button>
+          <button class="k-nav-tab" data-tab="tabRemedies">Traditional Remedies</button>
+        </nav>
+
+        <!-- TAB 1: OVERVIEW & CHARTS -->
+        <div id="tabOverview" class="tab-panel active">
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Birth Chart Summary</span>
+              <span id="ayanamsaBadge" style="font-size:0.78rem; color:var(--text-secondary); font-family:var(--font-body);"></span>
+            </div>
+            <div id="coreSummaryGrid" class="summary-grid"></div>
+            <div id="panchangStrip" class="panchang-strip"></div>
+            <div id="janmaNakCard" class="stat-card" style="margin-top:1rem;"></div>
+          </div>
+
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>North Indian Diamond Kundali Charts</span>
+              <span id="chartClickHint" style="font-size:0.78rem; color:var(--text-secondary); font-family:var(--font-body);">Click any planet in D1 for full reading</span>
+            </div>
+            <div class="chart-tabs" id="chartTabs">
+              <button class="chart-tab active" data-chart="D1">D1 – Rashi / Lagna</button>
+              <button class="chart-tab" data-chart="D9">D9 – Navamsha</button>
+              <button class="chart-tab" data-chart="Chalit">Bhava Chalit</button>
+              <button class="chart-tab" data-chart="KP">KP Chart (Placidus)</button>
+            </div>
+
+            <div class="chart-layout">
+              <div>
+                <div class="svg-wrap" id="chartSvgWrap"></div>
+                <div id="chartCaption" style="font-size:0.82rem; color:var(--text-secondary); text-align:center; margin-top:8px;"></div>
+              </div>
+              <div id="chartSideInfo"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 9 GRAHAS & READINGS -->
+        <div id="tabGrahas" class="tab-panel">
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Nine Grahas — Placement, Nakshatra &amp; Status</span>
+              <span style="font-size:0.78rem; color:var(--text-secondary); font-family:var(--font-body);">Click any row for full reading</span>
+            </div>
+            <div class="table-wrap">
+              <table class="k-table" id="grahaTable">
+                <thead>
+                  <tr>
+                    <th>Graha</th><th>Sign (Lord)</th><th>D1 House (Chalit)</th>
+                    <th>Degree</th><th>Nakshatra (Pada)</th><th>Status &amp; Dignity</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="k-card">
+            <div class="k-card-title"><span>Personalized Planetary Readings (Sign + House + Navamsha)</span></div>
+            <div id="grahaReadings"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CONJUNCTIONS -->
+        <div id="tabConjunctions" class="tab-panel">
+          <div class="k-card">
+            <div class="k-card-title"><span>Planetary Conjunctions in Your Birth Chart</span></div>
+            <div id="conjunctionList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3B: YOGAS & DOSHAS -->
+        <div id="tabYogas" class="tab-panel">
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Major Dosha Check (Manglik, Kala Sarpa &amp; Afflictions)</span>
+              <span style="font-size:0.78rem; color:var(--text-secondary); font-family:var(--font-body);">Present / Not Present</span>
+            </div>
+            <div id="doshaSummaryGrid" class="dosha-summary-grid"></div>
+          </div>
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Classical Yogas Formed in Your Chart</span>
+              <span id="yogaCountBadge" class="badge b-own"></span>
+            </div>
+            <div id="yogaList" class="yoga-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: 7 CHARA KARAKAS -->
+        <div id="tabKarakas" class="tab-panel">
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Jaimini — Seven Chara Karakas</span>
+              <span class="badge b-own">7-Karaka Scheme (Sun–Saturn Only)</span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:1rem;">
+              Ranks only the 7 classical planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) by their degree within their zodiac sign (0°–30°), highest to lowest. Rahu, Ketu, Uranus, Neptune, and Pluto are excluded.
+            </p>
+            <div id="karakaList" class="karaka-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: PLANETARY ASPECTS -->
+        <div id="tabAspects" class="tab-panel">
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Planetary Aspects (Parashari Graha Drishti)</span>
+              <span id="aspectRuleNote" style="font-size:0.78rem; color:var(--text-secondary); font-family:var(--font-body);"></span>
+            </div>
+            <div class="table-wrap" style="margin-bottom:1.25rem;">
+              <table class="k-table" id="aspectListTable">
+                <thead>
+                  <tr><th>Aspecting Planet</th><th>From House</th><th>Aspect Type</th><th>Target House</th><th>Sign in Target House</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem; color:var(--accent-color); margin-bottom:0.75rem;">12-House Aspect Matrix</h3>
+            <div class="table-wrap">
+              <table class="k-table" id="aspectMatrixTable">
+                <thead>
+                  <tr><th>House</th><th>Zodiac Sign</th><th>Occupants</th><th>Aspected By</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: VIMSHOTTARI DASHA -->
+        <div id="tabDasha" class="tab-panel">
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Current Vimshottari Dasha</span>
+              <span id="dashaRefLabel" style="font-size:0.78rem; color:var(--text-secondary); font-family:var(--font-body);"></span>
+            </div>
+            <div id="currentDashaDash"></div>
+          </div>
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Complete Mahadasha Sequence (120-Year Cycle)</span>
+              <span style="font-size:0.78rem; color:var(--text-secondary); font-family:var(--font-body);">Click Mahadasha → Antardasha → Pratyantardasha</span>
+            </div>
+            <div id="dashaExplorer"></div>
+          </div>
+        </div>
+
+        <!-- TAB 7: SADE SATI & DHAIYA -->
+        <div id="tabSadeSati" class="tab-panel">
+          <div class="k-card">
+            <div class="k-card-title">
+              <span>Shani Sade Sati &amp; Dhaiya Analysis</span>
+              <span id="saturnTransitBadge" class="badge b-own"></span>
+            </div>
+            <div id="sadeSatiDash"></div>
+          </div>
+        </div>
+
+        <!-- TAB 8: TRADITIONAL REMEDIES -->
+        <div id="tabRemedies" class="tab-panel">
+          <div class="k-card">
+            <div class="k-card-title"><span>Traditional Vedic Remedies (Lal Kitab)</span></div>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:1rem;">
+              Traditional remedies prioritized for your Current Mahadasha Lord, Lagna Lord, and any Debilitated or Combust planets in your chart.
+            </p>
+            <div id="remediesDash"></div>
+          </div>
+        </div>
+
+        <div class="disclosure">
+          <strong>Astronomical Calculation Disclosure:</strong> All planetary longitudes, Ascendant, house cusps, and transits are computed offline in real time using analytical ephemeris series (Meeus solar series, 40-term ELP-2000 lunar series, JPL Standish orbital elements with mutual perturbations, and Lahiri/KP Ayanamsa with nutation). Typical accuracy is within a few arcminutes of Swiss Ephemeris for 1900–2100. For births right on a sign or Nakshatra boundary, cross-check against a full Swiss Ephemeris reference.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- PLANET DETAIL MODAL -->
+  <div id="planetModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="k-card-title" style="margin-bottom:10px;">
+        <span id="modalTitle">Planet Details</span>
+        <button type="button" id="closeModalBtn" class="k-btn k-btn-sm">✕ Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="footer-brand-container">
+      <div class="footer-logo-wrapper">
+        <img src="assets/logo.jpg" alt="Celestial Divyansh Logo" class="footer-logo-img" onerror="handleImageError(this, 'assets/logo')" />
+      </div>
+      <div class="footer-logo">Celestial <span>Divyansh</span></div>
+    </div>
+
+    <div class="footer-social-links">
+      <a href="https://instagram.com/celestialdivyansh" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2" fill="none" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="currentColor" stroke-width="2" fill="none" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </a>
+      <a href="https://threads.net/@celestialdivyansh" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Threads" title="Threads">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5c0 .28-.22.5-.5.5s-.5-.22-.5-.5v-4c0-.28.22-.5.5-.5s.5.22.5.5v4zm0-6.5c0 .28-.22.5-.5.5s-.5-.22-.5-.5v-1c0-.28.22-.5.5-.5s.5.22.5.5v1z" /><path d="M12 15.5c-2 0-3.5-1.5-3.5-3.5s1.5-3.5 3.5-3.5 3.5 1.5 3.5 3.5v1.2c0 .8-.5 1.3-1.2 1.3s-1.2-.5-1.2-1.3V12c0-1-.8-1.8-1.8-1.8S9.5 11 9.5 12s.8 1.8 1.8 1.8c.4 0 .7-.1 1-.3.2.5.7.8 1.2.8 1.4 0 2.5-1.1 2.5-2.6V12c0-2.8-2.2-5-5-5S6 9.2 6 12s2.2 5 5 5h1c.3 0 .5-.2.5-.5s-.2-.5-.5-.5h-1z" fill="none" /></svg>
+      </a>
+      <a href="https://www.youtube.com/@celestialdivyansh" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" stroke="currentColor" stroke-width="2" fill="none" /><polygon points="9.75,15.02 15.5,12 9.75,8.98" fill="currentColor" /></svg>
+      </a>
+      <a href="https://in.pinterest.com/celestialdivyansh/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Pinterest" title="Pinterest">
+        <svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-4.37 23.18c-.06-.98-.12-2.48.02-3.55l.89-3.77s-.23-.46-.23-1.14c0-1.07.62-1.87 1.4-1.87.66 0 .98.5 0.98 1.09 0 .66-.42 1.66-.64 2.58-.18.77.39 1.4 1.15 1.4 1.38 0 2.44-1.46 2.44-3.56 0-1.86-1.34-3.16-3.25-3.16-2.21 0-3.51 1.66-3.51 3.37 0 .67.26 1.39.58 1.78.06.08.07.15.05.23l-.22.9c-.04.14-.12.17-.28.1-1.04-.48-1.69-2-1.69-3.22 0-2.62 1.9-5.03 5.49-5.03 2.88 0 5.12 2.05 5.12 4.8 0 2.86-1.8 5.16-4.3 5.16-.84 0-1.63-.44-1.9-.96l-.52 1.97c-.19.72-.7 1.62-1.04 2.18A12.02 12.02 0 1 0 12 0z" /></svg>
+      </a>
+      <a href="https://x.com/clstialdivyansh" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="X" title="X">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+      </a>
+      <a href="https://linktr.ee/celestialdivyansh?utm_source=linktree_profile_share&ltsid=47bacbbc-9439-4163-b0ac-e61920500464" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Linktree" title="Linktree">
+        <svg viewBox="0 0 24 24"><path d="m13.736 5.853 4.005-4.117 2.325 2.38-4.2 4.005h5.908v3.305h-5.937l4.229 4.108-2.325 2.38-4.005-4.117v7.876H9.704V15.79l-3.99 4.114-2.328-2.38 4.214-4.105H1.724V10.12h5.922L3.432 6.116 5.76 3.736l3.944 4.117V0h4.032v5.853z" /></svg>
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 <span>Celestial Divyansh</span> • All Spiritual Rights Reserved • Made with Love &amp; Cosmos
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    if (typeof window.toggleTheme !== 'function') {
+      window.toggleTheme = function() {
+        const isDark = document.body.classList.toggle('dark-theme');
+        localStorage.setItem('celestial-theme', isDark ? 'dark' : 'light');
+      };
+      if (localStorage.getItem('celestial-theme') === 'dark') document.body.classList.add('dark-theme');
+    }
+    if (typeof window.toggleMobileMenu !== 'function') {
+      window.toggleMobileMenu = function() {
+        const nav = document.getElementById('navbar-links');
+        if (nav) nav.classList.toggle('mobile-open');
+      };
+    }
+    if (typeof window.handleImageError !== 'function') {
+      window.handleImageError = function(img) {
+        img.style.display = 'none';
+        const fb = img.parentElement ? img.parentElement.querySelector('.image-fallback-svg') : null;
+        if (fb) fb.style.display = 'flex';
+      };
+    }
+  </script>
+
+  <script>
+  (function() {
+    'use strict';
+
+    /* =========================================================================
+       1. CELESTIAL DIVYANSH KNOWLEDGE BASE (FROM YOUR PROVIDED TXT FILES)
+       ========================================================================= */
+    const PLANET_IN_SIGNS = {
+      Sun: {
+        Aries: "Courageous, energetic, ambitious and action-oriented. Skilled in debates, intellectual pursuits and scholarly arts. Enjoys challenges and adventurous activities. Possesses a strong physique and considerable strength; may be prone to blood-related and bile-related ailments. Exalted Sun can confer authority and leadership.",
+        Taurus: "Intelligent, practical, patient and socially skilled with endurance to tolerate difficulties. Enjoys good food, clothing, perfumes and material comforts, along with an appreciation for music, singing and instrumental arts. May experience eye- or face-related sensitivities.",
+        Gemini: "Intelligent, articulate, well-mannered and knowledgeable with a sweet way of speaking. Skilled in science, scriptures, astrology and intellectual subjects. Generous, wealthy, adaptable and capable of handling varied responsibilities.",
+        Cancer: "Emotionally sensitive, religious, dignified and knowledgeable about people, places and circumstances. Possesses leadership qualities and sweet speech, though may be restless or experience emotional confusion, pride or inner dissatisfaction.",
+        Leo: "Courageous, authoritative, ambitious and powerful with strong leadership, enthusiasm and determination. Capable of overcoming enemies; can be intense, proud, outspoken and occasionally short-tempered. Associated with strength, wealth, fame and stability.",
+        Virgo: "Intelligent, modest, soft-spoken and knowledgeable with a reserved personality. Naturally inclined toward writing, learning, music and practical service. Respectful toward teachers, elders, religious figures and parents.",
+        Libra: "Independent, outspoken and persistent, though may experience struggles involving recognition, finances, authority and maintaining harmony. May travel frequently and earn through trade.",
+        Scorpio: "Intense, argumentative, passionate and strong-willed. May need to manage anger, secrecy or stubbornness and exercise caution around weapons, fire or conflicts with authority.",
+        Sagittarius: "Intelligent, wealthy, courageous and religious. Devoted to spiritual practices, deities, teachers and learned individuals. Respected by good people with a peaceful, generous and dignified personality.",
+        Capricorn: "Ambitious, restless and strongly driven by material desires, often involved in numerous activities and travel. Benefits from building confidence, emotional stability and steady family connections.",
+        Aquarius: "Strong, capable and skilled in practical activities, though can struggle with emotional satisfaction and financial stability. Should guard against stubbornness, hasty speech and heart-related strain.",
+        Pisces: "Sociable, wealthy, respected and capable of overcoming enemies. Enjoys friendships, diplomatic speech and success, with potential gains through water-related businesses."
+      },
+      Moon: {
+        Aries: "Energetic, courageous, wealthy and religious with expressive eyes and a strong physique. Generous, grateful and respected by influential people; may initially appear intense before becoming calm and peaceful.",
+        Taurus: "Wealthy, generous, strong and pleasure-loving with a pure heart, practical mindset and excellent decision-making. Well-mannered, influential and surrounded by good friends.",
+        Gemini: "Intelligent, articulate, compassionate and adaptable with sweet speech and expressive eyes. Talented in music, communication and intellectual pursuits; persuasive and firm in decisions.",
+        Cancer: "Hardworking, courageous, intelligent and religious with a straightforward heart and strong practical abilities. Devoted to teachers and spiritual values, enjoys travel, though can be sensitive or short-tempered.",
+        Leo: "Dignified, courageous, hardworking and respectful. Generally polite, humble and forgiving, though capable of intense anger at times. Devoted to parents and appreciative of good company.",
+        Virgo: "Intelligent, attractive, religious and generous. Skilled in practical activities and creative talents like poetry, music and dance. Interested in traditional knowledge, learning and travel.",
+        Libra: "Diplomatic, compassionate, charming and socially skilled with gentle speech. Capable in business, trade and financial matters, though may experience occasional emotional dissatisfaction.",
+        Scorpio: "Courageous, sincere and emotionally complex with a strong sense of pride and expressive eyes. Talented in music, poetry and arts, with deep attachment toward the mother.",
+        Sagittarius: "Courageous, intelligent, religious and generous with good judgment and a strong moral sense. Honest, dignified, energetic and skilled in artistic or technical pursuits.",
+        Capricorn: "Intelligent, knowledgeable and emotionally attached to family and mother. Generous, compassionate and often skilled in music, though can be strongly influenced by partners.",
+        Aquarius: "Generous, intelligent, courageous and knowledgeable, earning wealth through personal efforts. Grateful and charitable, though can occasionally take a relaxed approach to duties.",
+        Pisces: "Intelligent, courageous, thoughtful and articulate with a serious, knowledgeable personality. Appreciates music and arts, maintains close family ties, and is quick in action."
+      },
+      Mars: {
+        Aries: "Courageous, powerful, ambitious and highly energetic with strong leadership qualities. Truthful, generous, assertive and passionate about competition and adventure.",
+        Taurus: "Stubborn, outspoken and strongly driven by material desires. May possess musical talents, though should watch harsh speech and nurture harmony with siblings and relatives.",
+        Gemini: "Attractive, intelligent, patient and versatile with knowledge of poetry, literature, craftsmanship and arts. Enjoys travel and is supportive of children, friends and relatives.",
+        Cancer: "Gentle and humble temperament, though may experience residential shifts, emotional vulnerability or health sensitivities. Can gain through agriculture, property or water-connected work.",
+        Leo: "Courageous, powerful, ambitious and highly determined with a commanding personality. Hardworking and physically strong; should channel intensity constructively.",
+        Virgo: "Intelligent, knowledgeable and attentive to detail with interest in scriptures, craftsmanship and practical skills. Particular about cleanliness and personal appearance.",
+        Libra: "Ambitious, adventurous and inclined toward competition, travel and business. Affectionate toward family and friends, though should avoid wasteful expenditure.",
+        Scorpio: "Intense, determined, strategic and skilled in practical affairs, land, property and competition. Courageous and deeply attached to family, though should avoid secrecy or resentment.",
+        Sagittarius: "Courageous, hardworking and passionate about adventure with endurance to succeed through persistent effort. Should temper harsh speech and impulsive decisions.",
+        Capricorn: "Exalted Mars: disciplined, ambitious, courageous and highly capable. Associated with wealth accumulation, authority, administrative leadership, good health and social recognition.",
+        Aquarius: "Independent and driven, though may need to cultivate patience, discipline and emotional stability to avoid unnecessary arguments or scattered direction.",
+        Pisces: "Sensitive, ambitious and sharp-minded, though may experience periodic opposition or financial fluctuations before gaining recognition through sustained effort."
+      },
+      Mercury: {
+        Aries: "Intelligent, competitive, adventurous and persuasive with interest in writing and creative pursuits. Clever and resourceful, though should avoid impulsive speech or overspending.",
+        Taurus: "Intelligent, confident, generous and practical with a stable temperament. Skilled in scriptures and literature, blessed with pleasant speech and appreciation for music and humour.",
+        Gemini: "Intelligent, articulate, wealthy and well-presented with excellent communication skills. Potential as a respected speaker, writer or scholar; values independence and hard work.",
+        Cancer: "Intelligent, creative and drawn to music, literature and poetry. Emotionally expressive and talkative, often gaining recognition through family background or travel.",
+        Leo: "Recognized for intelligence, communication skills and public presence. Independent and unconventional, sometimes charting a path distinct from family traditions.",
+        Virgo: "Exalted Mercury: intelligent, religious, analytical and articulate. Excellent writing, literary, scientific, craftsmanship and debating skills paired with practical wisdom.",
+        Libra: "Intelligent, diplomatic, artistic and business-minded. Skilled in craftsmanship, negotiation and communication; socially popular, though quick anger subsides quickly.",
+        Scorpio: "Sharp, strategic and investigative mind. Benefits from cultivating transparency, discipline and steady communication to avoid unnecessary suspicion or disputes.",
+        Sagittarius: "Intelligent, generous, courageous and knowledgeable in scriptures, philosophy and literature. Skilled speaker suited for teaching, scholarly or advisory roles.",
+        Capricorn: "Practical and hardworking, though may need to build confidence and structured communication. Often fond of travel and independent observation.",
+        Aquarius: "Unconventional intellectual outlook with interest in diverse philosophies. Benefits from cultivating consistency and clear decision-making.",
+        Pisces: "Compassionate, adaptable, well-mannered and skilled in practical crafts. Enjoys travel and diverse connections; should stay disciplined in wealth management."
+      },
+      Jupiter: {
+        Aries: "Intelligent, courageous, influential and skilled in debates. Strong leadership and administrative potential; should temper impatience and excessive expenditure.",
+        Taurus: "Generous, wealthy, religious and well-mannered with refined tastes. Devoted to traditional values, faithful, humble and often skilled in healing or medical practices.",
+        Gemini: "Intelligent, wealthy, knowledgeable and articulate, drawn to science, philosophy and literature. Skilled speaker, teacher or writer with a thoughtful, hardworking nature.",
+        Cancer: "Exalted Jupiter: wise, religious, compassionate and well-respected. Excellent moral character, generosity and good fortune in wealth, property and children.",
+        Leo: "Intelligent, wealthy, courageous and authoritative with strong leadership qualities. Respected in administrative or influential circles and affectionate toward friends.",
+        Virgo: "Intelligent, religious, disciplined and knowledgeable in scriptures, craftsmanship and languages. Generous, well-mannered and capable of handling difficult responsibilities.",
+        Libra: "Intelligent, wealthy, diplomatic and socially respected, with gains through trade, business, arts or foreign connections. Values hospitality and spiritual activities.",
+        Scorpio: "Knowledgeable, intelligent and skilled in interpreting scriptures, philosophy and research. Hardworking and influential; benefits from emotional balance.",
+        Sagittarius: "Religious, generous, wise and devoted to spiritual knowledge and higher learning. Suited for teaching, advisory or scholarly roles, with an interest in travel.",
+        Capricorn: "Hardworking and resilient, though rewards may come slowly and require extra perseverance, confidence and disciplined planning.",
+        Aquarius: "Possesses group leadership and organizational reach; should maintain ethical judgment, careful speech and personal discipline.",
+        Pisces: "Wise, religious, knowledgeable and respected by influential people. Deep interest in philosophy, governance, diplomacy and education; peaceful, generous and determined."
+      },
+      Venus: {
+        Aries: "Passionate, assertive and bold in romantic desires. Independent and outspoken; benefits from cultivating patience and trust in partnerships.",
+        Taurus: "Attractive, wealthy, generous and pleasure-loving with refined tastes for beauty, jewellery and material comforts. Caring, supportive of family and charitable.",
+        Gemini: "Intelligent, charming, artistic and socially popular. Talented in science, literature, music, writing and creative expression with strong social connections.",
+        Cancer: "Intelligent, compassionate, religious and emotionally sensitive. Peaceful, refined and respected, valuing comfort and meaningful relationships.",
+        Leo: "Romantic, generous and fond of comfort and luxury. Affectionate toward relatives, helpful to others and respectful toward teachers and elders.",
+        Virgo: "Intelligent, gentle, artistic and attentive to practical responsibilities. Soft-spoken and helpful, though may face perfectionism or over-analysis in romance.",
+        Libra: "Attractive, intelligent, courageous and skilled in business. Fond of beauty, luxury and refinement; protective of loved ones and socially respected.",
+        Scorpio: "Intense romantic desires and emotionally deep relationships. Benefits from transparency, emotional peace and balanced financial habits.",
+        Sagittarius: "Attractive, intelligent, generous and religious. Diplomatic and communicative, gaining recognition through administration, family or charitable work.",
+        Capricorn: "Cautious in financial matters, practical and capable of handling responsibilities. May be reserved in romantic expression and prefer mature, stable partnerships.",
+        Aquarius: "Unconventional romantic interests and emotional restlessness. Benefits from grounding relationships in shared values and discipline.",
+        Pisces: "Exalted Venus: generous, intelligent, wealthy and compassionate. Strong communication, wisdom, loyalty and refined social or artistic grace."
+      },
+      Saturn: {
+        Aries: "Determined yet may experience struggles involving patience, discipline and anger management. Success comes through consistency and emotional control.",
+        Taurus: "Hardworking and focused on material security. Benefits from cultivating flexibility, careful speech and trustworthy social circles.",
+        Gemini: "Hardworking and analytical, though may feel restricted by duties. Benefits from straightforward communication and disciplined time management.",
+        Cancer: "Gentle, sensitive and hardworking. Early life may bring emotional or domestic responsibilities, maturing into resilience, recognition and prosperity later in life.",
+        Leo: "Serious, hardworking and interested in education, writing and intellectual work. May carry heavy responsibilities; balance ambition with warmth.",
+        Virgo: "Analytical, practical and methodical. Slow and careful before making decisions; often drawn to specialized work and charitable responsibilities.",
+        Libra: "Exalted Saturn: disciplined, patient, intelligent and capable of accumulating wealth and status through scholarship, administration or foreign connections.",
+        Scorpio: "Intense, secretive and resilient. Benefits from letting go of stubbornness or excessive expenditure and channeling depth into research or discipline.",
+        Sagittarius: "Thoughtful, disciplined and wise through experience. Skilled in administration and education, earning substantial wealth and respect in later life.",
+        Capricorn: "Hardworking, disciplined, intelligent and ambitious. Skilled in practical affairs and craftsmanship, earning respect and authority through persistence.",
+        Aquarius: "Strongly ambitious and independent; benefits from maintaining consistency, clear focus and disciplined habits to complete started projects.",
+        Pisces: "Thoughtful, disciplined, peaceful and ethical. Interested in arts, craftsmanship or specialized knowledge, with mature judgment and patience."
+      },
+      Rahu: {
+        Aries: "Ambitious, courageous, competitive and driven by personal achievements. Unconventional leadership; watch impulsiveness and impatience.",
+        Taurus: "Strongly attracted to wealth, luxury and material security with sharp business instincts. Balance material ambition with contentment.",
+        Gemini: "Curious, intelligent, communicative and highly adaptable with talent for languages, writing, technology and networking.",
+        Cancer: "Intense emotional desires, strong intuition and imagination. Seeks security and public influence; benefits from emotional grounding.",
+        Leo: "Ambitious, charismatic and drawn to recognition, authority, entertainment or politics. Guard against ego or excessive status-seeking.",
+        Virgo: "Analytical, observant and focused on practical achievements, research, medicine and technology. Watch perfectionism and anxiety.",
+        Libra: "Charming and drawn to partnerships, luxury, diplomacy and foreign connections. Maintain independence and clear judgment.",
+        Scorpio: "Intense, investigative and drawn to occult subjects, psychology, research and hidden knowledge. Resilient through sudden transformations.",
+        Sagittarius: "Adventurous and drawn to philosophy, foreign cultures and higher education. Challenges convention; stay open-minded.",
+        Capricorn: "Ambitious, strategic and career-focused, skilled at navigating competitive institutions and authority.",
+        Aquarius: "Unconventional, intellectual and drawn to innovation, technology, science and large networks.",
+        Pisces: "Imaginative, intuitive and drawn to spirituality, dreams and mysticism. Ground ideals in practical reality."
+      },
+      Ketu: {
+        Aries: "Independent, courageous and naturally self-reliant, acting without seeking external approval. Spiritually inclined; watch impatience.",
+        Taurus: "Detached from conventional luxury despite practical resourcefulness. Gradually drawn toward simplicity and spiritual values.",
+        Gemini: "Intuitive, unconventional intellect with quick grasp of complex subjects, languages or hidden knowledge. Prefers independent learning.",
+        Cancer: "Emotionally sensitive yet internally detached, with strong intuition and interest in meditation and inner exploration.",
+        Leo: "Natural leadership ability without craving public attention. Independent, creative and spiritually introspective.",
+        Virgo: "Analytical, observant and naturally inclined toward research, healing and specialized technical knowledge.",
+        Libra: "Independent and thoughtful, seeking inner harmony rather than conventional social expectations in partnerships.",
+        Scorpio: "Intense, intuitive and deeply interested in spirituality, occult subjects, psychology and profound transformation.",
+        Sagittarius: "Strong inclination toward spirituality, philosophy and independent truth-seeking beyond rigid institutions.",
+        Capricorn: "Hardworking and disciplined yet detached from conventional status; prefers independent, meaningful work.",
+        Aquarius: "Unconventional, intellectually detached and drawn to behind-the-scenes innovation, technology or social reform.",
+        Pisces: "Spiritually inclined, intuitive, compassionate and deeply introspective, drawn to meditation, mysticism and inner peace."
+      }
+    };
+
+    const PLANET_IN_HOUSES = {
+      Sun: {
+        1:"Authoritative and strong-willed; relationships and finances abroad may require mindful balance.",
+        2:"Prosperity, material comforts and gains through possessions; use diplomacy in family matters.",
+        3:"Courageous, strong and ambitious; overcomes enemies and gains recognition from authorities.",
+        4:"Honourable profession possible; may live away from birthplace and should nurture domestic peace.",
+        5:"Intelligent, sharp-minded and knowledgeable in Mantra Shastra; give warm attention to children.",
+        6:"Capable of defeating enemies and competition; generous toward friends.",
+        7:"Partnerships require mutual respect and patience to avoid rivalry or restlessness.",
+        8:"Interest in hidden or unconventional subjects and travel; benefits from steady discipline.",
+        9:"Recognition and respect for religious or charitable activities; keep humility central.",
+        10:"Considerable success in business, industry and profession with authority and financial prosperity.",
+        11:"Wealth, recognition and influential connections through powerful people or authorities.",
+        12:"Succeeds in foreign lands or secluded professions; mind expenses and eye health."
+      },
+      Moon: {
+        1:"Strong Moon gives an attractive, gentle personality and wealth; cultivate emotional steadiness.",
+        2:"Prosperity, good health, attractive personality and appreciation for beauty and comfort.",
+        3:"Accumulates wealth through personal efforts with a disciplined, spiritual nature and supportive siblings.",
+        4:"Strong family support and eventual authority or influence after early-life lessons.",
+        5:"Clear, creative mind, happiness through children and gains through land, trade or investments.",
+        6:"Overcomes powerful enemies and competitors; nurture emotional warmth with mother.",
+        7:"Affectionate, devoted marital relationship and gains through business, trade and foreign travel.",
+        8:"Sensitive to health and emotional security; practice grounding to avoid unnecessary anxiety.",
+        9:"Religious inclinations, faith, higher knowledge and support from teachers and mentors.",
+        10:"Respected, supported by friends and authorities; adulthood brings success and enjoyment.",
+        11:"Wealth, recognition and influence through trade, influential connections and public associations.",
+        12:"Compassionate, charitable and inclined toward humanitarian welfare; watch expenses and eyesight."
+      },
+      Mars: {
+        1:"Courageous, energetic and competitive; avoid impulsive actions and use caution around fire or sharp objects.",
+        2:"Forceful speaking and exceptional debating abilities; nurture gentle family communication and steady savings.",
+        3:"Courage, physical strength, determination and wealth acquired through hard work and personal efforts.",
+        4:"Energy and courage for ambitious projects; manage domestic disagreements and property matters calmly.",
+        5:"Intense passions, strong desires and vitality; balance impulsiveness in romance and matters of children.",
+        6:"Courageous, intelligent and capable of defeating powerful enemies and obstacles.",
+        7:"Partnerships require patience and mutual understanding; travel or work may bring temporary separation.",
+        8:"Resilience through sudden obstacles and changes; exercise caution in risky situations.",
+        9:"Sharp intelligence, rational thinking and strong independence; respect mentors and elders.",
+        10:"Exceptional ambition, leadership abilities and ability to rise to authority through self-effort.",
+        11:"Gains through trade, business and competitive abilities; stay mindful of financial security.",
+        12:"Watch unnecessary expenses and hidden rivals; financial discipline and careful decisions are key."
+      },
+      Mercury: {
+        1:"Intelligence, excellent communication skills and natural talent for writing, speaking and learning.",
+        2:"Intelligent, articulate and financially resourceful; gains wealth through knowledge, speech and business.",
+        3:"Successful business ventures through communication, networking, negotiation and organizational skills.",
+        4:"Support of influential people; aptitude for administration, leadership, writing and communication.",
+        5:"Intelligence, creativity and excellent financial judgment; keep decisions ethical and transparent.",
+        6:"Analytical and capable of overcoming opponents through intelligence; pay attention to digestion.",
+        7:"Attracts an intelligent, communicative spouse; considerable wealth possible through business partnerships.",
+        8:"Longevity, intellectual curiosity and interest in research, mysteries and distant places.",
+        9:"Intelligent, religious and interested in Vedic, Tantric and spiritual knowledge and higher education.",
+        10:"Success through intelligence, administration, communication, diplomacy and fair decisions.",
+        11:"Wealth, property, social recognition and continuous gains through intellect and adaptability.",
+        12:"Interest in spirituality, occult sciences, medicine and secret knowledge; avoid excessive worrying."
+      },
+      Jupiter: {
+        1:"Attractive personality, wisdom, prosperity, generosity and a respectable reputation.",
+        2:"Interest in poetry, literature, education and eloquent expression; practice steady wealth retention.",
+        3:"Good fortune and philosophical outlook; cultivate consistency in efforts and friendships.",
+        4:"Prosperity, property, vehicles, domestic comforts and support from mother and influential people.",
+        5:"Imaginative, intelligent and talented in writing, speaking and logic; support from children.",
+        6:"Strength and determination to overcome enemies and competition; mind health and maternal ties.",
+        7:"Impressive personality, intelligence and respectable social standing in partnerships.",
+        8:"Spiritual wisdom and interest in liberation and higher knowledge through life's transitions.",
+        9:"Fortune, religious devotion, respect for teachers and gains through family and noble conduct.",
+        10:"Distinguished, respected personality with professional success, authority, prosperity and hospitality.",
+        11:"Strong intelligence, organizational abilities, prosperity and gains through influential connections.",
+        12:"Interest in spirituality, foreign connections and charity; manage expenses wisely."
+      },
+      Venus: {
+        1:"Attractive appearance, graceful personality, refined manners, appreciation for beauty and generosity.",
+        2:"Attractive, wealthy, soft-spoken and artistic; wealth may come through multiple sources.",
+        3:"Maintains strong relationships with friends and relatives with leadership qualities.",
+        4:"Domestic happiness, property, vehicles, material comforts and support through mother and relatives.",
+        5:"Romance, creativity, artistic or literary expression and happiness through children.",
+        6:"Active in competitive or service environments; guard against excessive expenditure or debt.",
+        7:"Attracts an attractive, affectionate and devoted spouse; marriage and partnerships bring happiness.",
+        8:"Longevity and gains through inheritance or shared resources after patient effort.",
+        9:"Wealth, religious inclinations, charitable nature and financial success through business or guidance.",
+        10:"Financial success through professional activities and public dealings; keep expectations realistic.",
+        11:"Wealth, prosperity, luxury, refined manners and influential social connections.",
+        12:"Spends wealth on spirituality, charity, recreation and creative activities; maintain discipline."
+      },
+      Saturn: {
+        1:"Serious, persistent and hardworking; patience and self-discipline unlock lasting stability.",
+        2:"May travel far from family for success; gains through industries, metals, machinery and practical trades.",
+        3:"Achievements come through persistent effort and quiet endurance.",
+        4:"Works independently to establish emotional and financial stability; handle family duties patiently.",
+        5:"Serious temperament; excels in organized sectors such as banking, administration or structured systems.",
+        6:"Exceptional endurance and ability to defeat enemies, overcome competition and handle tough situations.",
+        7:"Serious, committed approach to marriage and partnerships; patience brings durable stability.",
+        8:"Reserved and cautious, developing considerable resilience and insight into complex situations.",
+        9:"Philosophical and disciplined outlook with interest in yoga, spirituality and supporting others.",
+        10:"Achieves professional authority and recognition steadily through hard work, discipline and persistence.",
+        11:"Wealth, longevity, courage and strong organizational abilities through long-term efforts.",
+        12:"Stronger professional and financial opportunities in foreign lands; disciplined effort overcomes expenses."
+      },
+      Rahu: {
+        1:"Ambitious, unconventional and competitive personality; control excessive desires and impulsiveness.",
+        2:"Strong ambitions for wealth and persuasive speech; maintain honesty and family harmony.",
+        3:"Exceptional courage, determination and competitive abilities; overcomes powerful opponents.",
+        4:"Strong desires for property, vehicles and comforts; cultivate inner emotional steadiness.",
+        5:"Unconventional, imaginative and ambitious intellect drawn to creativity, speculation or unique fields.",
+        6:"Remarkable ability to defeat enemies, overcome competition and excel in strategy.",
+        7:"Unconventional or cross-cultural partnerships; nurture clarity, trust and mutual understanding.",
+        8:"Fascination with mysteries, occult subjects and research; navigates sudden transformations.",
+        9:"Impressive communication skills, curiosity for foreign cultures and unconventional philosophy.",
+        10:"Powerful ambitions for career success, authority and recognition in unconventional or global fields.",
+        11:"Strong ambitions and gains through foreign connections, modern industries and influential networks.",
+        12:"Foreign connections and interest in hidden subjects; persistence overcomes early obstacles."
+      },
+      Ketu: {
+        1:"Introspective, independent and spiritually inclined personality; build grounded self-confidence.",
+        2:"Interest in spiritual values over materialism; keep speech gentle and finances structured.",
+        3:"Courage, independence and success through personal efforts and unconventional skills.",
+        4:"Emotionally independent and drawn to inner peace; may change residences frequently.",
+        5:"Intuitive, analytical and spiritually inclined mind with unique creative insights.",
+        6:"Overcomes enemies and setbacks quickly; drawn to healing, service or spiritual practices.",
+        7:"Independent approach to partnerships; prioritize emotional presence and mutual understanding.",
+        8:"Deep interest in spirituality, occult knowledge and research; stay mindful of health and safety.",
+        9:"Spiritual curiosity and independent philosophy with opportunities through foreign connections.",
+        10:"Independent career path; succeeds through self-directed effort rather than conventional status.",
+        11:"Gains, prosperity and success through multiple sources with intelligence and dignity.",
+        12:"Spiritual inclination, detachment and charitable spirit; prioritize restful sleep and eye care."
+      }
+    };
+
+    const NAKSHATRA_READINGS = {
+      Ashwini: "The Intelligent Healer and Natural Pioneer — Generally liked with a pleasant personality, quick-minded, practical, progressive, independent-minded, and naturally reassuring to others.",
+      Bharani: "The Strong-Willed and Principled Individual — Truthful, sincere, disciplined, patient, persevering, and guided by a strong internal sense of right, wrong, and duty.",
+      Krittika: "The Dignified Commander and Ambitious Achiever — Authoritative, vital, ambitious, direct in communication, and naturally inclined toward leadership, discipline, and organized surroundings.",
+      Rohini: "The Refined, Influential and Prosperous Individual — Composed, intelligent, generous, influential through communication, and deeply appreciative of beauty, art, and refined comforts.",
+      Mrigashira: "The Researcher, Explorer and Gentle Communicator — Loving, cheerful, intellectually curious, adaptable, observant, with a strong memory and love for investigation and travel.",
+      Ardra: "The Ambitious Intellectual and Psychological Observer — Assertive, strong-willed, commercially smart, versatile, with deep psychological insight into human behaviour and complex problems.",
+      Punarvasu: "The Virtuous, Compassionate and Knowledgeable Individual — Humble, disciplined, balanced, optimistic, resilient after setbacks, and drawn to philosophy, teaching, and learning.",
+      Pushya: "The Wise Advisor and Responsible Leader — Soft-hearted, honest, intuitive, self-reliant, charitable, and naturally suited for mentoring, administration, or spiritual guidance.",
+      Ashlesha: "The Diplomatic Strategist and Penetrating Observer — Strategic, sharp, observant of hidden details, persuasive in speech, and drawn to psychology, investigation, politics, or occult studies.",
+      Magha: "The Royal, Dignified and Authoritative Personality — Self-assured, outspoken, generous, respectful of elders and heritage, and drawn to leadership, history, and administration.",
+      "Purva Phalguni": "The Artistic, Prosperous and Charismatic Individual — Freedom-loving, generous, commercially smart, sweet-spoken, socially popular, and gifted in music, design, or creative arts.",
+      "Uttara Phalguni": "The Learned Teacher and Generous Patron — Intellectual, sincere, dependable, hospitable, organized, and strong in long-term partnerships, management, and mentorship.",
+      Hasta: "The Resourceful Craftsman and Intelligent Advisor — Enthusiastic, industrious, resourceful, witty, contemplative, and skilled in craftsmanship, writing, medicine, or technical work.",
+      Chitra: "The Creative Designer and Highly Intelligent Individual — Intuitive, aesthetic, enterprising, organized, and talented in architecture, visual design, engineering, or distinctive creations.",
+      Swati: "The Independent, Diplomatic and Commercially Intelligent Native — Composed, modest, sympathetic, sweet-spoken, strongly independent, and naturally skilled in trade, commerce, and negotiation.",
+      Vishakha: "The Ambitious, Energetic and Influential Achiever — Purposeful, strategic, persuasive, socially capable across diverse circles, and determined to achieve professional distinction.",
+      Anuradha: "The Devoted, Friendly and Progressive Individual — Loyal, optimistic, hardworking, philosophical, inclined toward travel or foreign connections, and strong at building networks.",
+      Jyeshtha: "The Self-Made Leader and Powerful Personality — Observant, independent, freedom-loving, literary or philosophical, and capable of effective, self-made leadership.",
+      Mula: "The Original Thinker and Truth-Seeking Intellectual — Dignified, alert, straightforward, intellectually independent, and drawn to root-cause research, philosophy, and spiritual investigation.",
+      "Purva Ashadha": "The Wise, Protective and Unyielding Personality — Farseeing, humane, forgiving, courageous under pressure, enterprising, and persuasive once committed to a goal.",
+      "Uttara Ashadha": "The Methodical, Wise and Victorious Individual — Ethical, peace-loving, trustworthy, methodical, deeply focused, and capable of achieving lasting success through discipline.",
+      Shravana: "The Scholarly Educator and Knowledgeable Communicator — Wise, respectful of knowledge, large-hearted, versatile, thoughtful before decisions, and gifted in teaching, languages, or sound.",
+      Dhanishta: "The Wealthy, Fearless and Socially Influential Individual — Fearless, ambitious, confident, generous, analytical, socially connected, and drawn to music, rhythm, or resource management.",
+      Shatabhisha: "The Independent Scientist and Natural Healer — Tactful, truthful, meditative, observant, independent, and traditionally associated with healing, medicine, science, technology, and research.",
+      "Purva Bhadrapada": "The Serious Philosopher and Principled Intellectual — Serious-minded, humane, loyal, impartial, financially intelligent, and strongly attached to ethical principles and deep philosophy.",
+      "Uttara Bhadrapada": "The Mature, Patient and Philosophically Inclined Native — Calm, emotionally mature, patient, charitable, composed in difficulty, and drawn to contemplation and inner development.",
+      Revati: "The Compassionate, Intuitive and Spiritual Individual — Sympathetic, intuitive, soft-spoken, cheerful, dutiful, creative, and inclined toward guidance, healing, music, or foreign cultures."
+    };
+
+    const KARAKA_TEXT = {
+      AK: { Sun:"Leadership, authority, and self-reliance; the core lesson is shedding ego, pride, and bossiness to lead with humility.", Moon:"Emotional depth, nurturing, and sensitivity; the lesson is building inner stability and telling real love apart from attachment or neediness.", Mars:"Drive, courage, and ambition; the lesson is mastering temper, aggression, and impatience—often leaning toward restraint.", Mercury:"Sharp intellect, adaptability, and speech; the lesson is staying honest, curbing unnecessary talk, and letting truth guide the mind.", Jupiter:"Wisdom, mentorship, and growth; the lesson is avoiding superiority, respecting teachers/elders, and tolerating different paths.", Venus:"Beauty, wealth, and partnership; the lesson is balancing desire with contentment and avoiding excess or transactional bonds.", Saturn:"Endurance, duty, and delayed rewards; the lesson is accepting slow timelines, loneliness, and heavy responsibility without bitterness." },
+      AmK: { Sun:"Executive authority, government, administration, politics, law, surgery, and high-visibility leadership roles.", Moon:"Public-facing and caregiving work—psychology, healthcare, hospitality, food, real estate, teaching, and liquid cash flows.", Mars:"High-drive, competitive, or hands-on arenas—engineering, defense/military, police, sports, surgery, investigation, and risk-taking ventures.", Mercury:"Information-heavy careers—commerce, accounting/audit, analytics, IT/software, writing, journalism, consulting, and multi-stream side hustles.", Jupiter:"Counsel, ethics, and institutions—teaching, academia, judiciary/law, banking, advisory roles, and spiritual/philosophical guidance.", Venus:"Aesthetics, relationships, and refinement—design, fashion, arts, entertainment, luxury retail, hospitality, diplomacy, and comfort-linked finance.", Saturn:"Long-game craft and structure—service, operations, engineering, architecture, law, agriculture/mining, public systems, and social-justice work." },
+      BK: { Sun:"Pride, leadership, and visible drive in siblings or mentors; strong pulls toward politics, public life, or sports.", Moon:"Emotional closeness, nurturing ties, and supportive friends or siblings; creative/media/writing inclinations.", Mars:"Raw grit, directness, and competitive momentum; expect bluntness with siblings/mentors alongside real backup in a crisis.", Mercury:"Analytical, communicative, and adaptable peer/sibling dynamics; mentorship runs through teachers, writers, analysts, or business networks.", Jupiter:"Philosophical, ethical, and expansive guidance—siblings or gurus act as moral compasses; law/teaching/advisory themes stand out.", Venus:"Harmony, aesthetics, diplomacy, and shared comforts with siblings or collaborators; favors arts, design, and relationship-led ventures.", Saturn:"Duty, endurance, and sobering lessons through elders, siblings, or strict gurus, maturing into serious responsibility and resilience." },
+      MK: { Sun:"A proud, authoritative, or prominent mother; strong emphasis on status, leadership, and respect in the household.", Moon:"Deeply nurturing, emotionally attuned, and protective maternal bond; home life centers on comfort, intuition, and belonging.", Mars:"Fierce, independent, or action-driven mother; can bring courage and decisive property moves, or domestic friction if afflicted.", Mercury:"Quick-witted, communicative, or youthful mother figure; a lively, study-heavy home where learning and adaptability shape childhood.", Jupiter:"Wise, ethical, or teacher-like mother; supportive moral/spiritual roots and a growth-oriented home.", Venus:"Affectionate, artistic, and comfort-loving mother; harmonious, aesthetically cared-for surroundings.", Saturn:"Disciplined, dutiful, or emotionally reserved mother; heavier early responsibilities that mature into lasting stability." },
+      PK: { Sun:"Proud, leadership-oriented, or high-visibility children; strong drive for creative authority, mentorship, and public recognition.", Moon:"Nurturing, emotionally attuned, or sensitive bonds with kids/students; fluid creativity and caretaking roles.", Mars:"Energetic, bold, competitive, or athletic progeny; risk-taking creativity and decisive teaching.", Mercury:"Witty, analytical, studious, or communicative kids; strong aptitude for writing, coding, commerce, craft, and teaching.", Jupiter:"Wise, ethical, philosophical, or spiritually inclined children; natural alignment with purva punya, higher learning, and mentoring.", Venus:"Artistic, charming, aesthetic, or pleasure-loving kids; strong romance/creative taste, design, music, and harmony.", Saturn:"Disciplined, serious, mature, or late-blooming children; enduring, structured creative work." },
+      GK: { Sun:"Friction with bosses, authority figures, or fathers; ego clashes and recognition after setbacks, paired with leadership growth if grounded.", Moon:"Emotional volatility, anxiety, overthinking, and extended-family tension, often alongside a strong caretaker streak for others.", Mars:"Head-on clashes with siblings, rivals, or property disputes and impulsiveness—though it can sharpen grit and early drive.", Mercury:"Miscommunication, gossip, or contract/writing snafus, balanced by sharp analytical problem-solving.", Jupiter:"Ideological clashes with mentors, elders, or institutions; slower academic/legal payoffs that push real wisdom.", Venus:"Relationship friction or boundary/money leaks in romance, alongside lessons in genuine self-worth.", Saturn:"Heavy responsibilities, delays, or friction with coworkers/older relatives that eventually build durable staying power." },
+      DK: { Sun:"Confident, authoritative, prideful, or status-conscious partner; big 'power couple' energy, with ego clashes if afflicted.", Moon:"Caring, empathetic, emotionally tuned-in, and family-oriented partner; mood swings can show up under stress.", Mars:"Competitive, bold, energetic, and protective partner; can turn argumentative if poorly placed.", Mercury:"Quick-witted, talkative, adaptable, and curious partner; thrives on banter, though restlessness can create distance.", Venus:"Affectionate, aesthetic, romantic, and comfort-loving partner; watch for over-indulgence.", Jupiter:"Generous, principled, wise, and guiding partner; anchors the bond in shared values.", Saturn:"Grounded, loyal, serious, and durable—often tied to slower timelines, mature vibes, or a marriage that grows stronger over decades." }
+    };
+
+    const CONJUNCTIONS_DB = {
+      "Sun-Moon": "Identification of conscious will and subconscious feelings. Strong emotional intensity and focus on one area of expression; balance enthusiasm to avoid draining vitality.",
+      "Sun-Mars": "Represents strength, courage, quick decision-making, and desire for leadership. High vitality and force of character; manage anger and impulsiveness constructively.",
+      "Sun-Mercury": "Mind, common sense, power of thought, and creative intelligence. Activates ideas, business ability, and learning; stay objective when Mercury is very close to the Sun.",
+      "Sun-Jupiter": "Prosperity, joy, recognition, optimism, and capacity for notable achievements. Blends solar will with Jupiterian wisdom, generosity, and social goodwill.",
+      "Sun-Venus": "Harmony, beauty, warmth, and artistic or aesthetic aspirations. Cheerful, affectionate, and drawn to music, art, and social joy.",
+      "Sun-Saturn": "Teaches patience, economy, self-organization, and karmic discipline. Success comes after steady hard work and structured perseverance.",
+      "Sun-Rahu": "Provides opportunities for public dealing, leadership, and strong self-expression. Stay grounded in ethics so ambition does not cause exhaustion.",
+      "Sun-Ketu": "Inclines toward solitude, introspection, and quiet strategic effort. Teaches detachment from external ego-driven validation.",
+      "Moon-Mars": "Strong willpower, fighting spirit, and intense emotions. Channel high inner energy into courageous action rather than hasty reactions.",
+      "Moon-Mercury": "Active mind with quick, accurate perception blending intuition and rational thought. Sensitive to others' reactions; strong communicative grasp.",
+      "Moon-Jupiter": "Social betterment, generosity, readiness to help others, and popularity. Confers peace, moral grounding, and support from mentors and society.",
+      "Moon-Venus": "Intense emotional warmth, artistic appreciation, diplomacy, and love of beauty and harmony. Tactful and affectionate; maintain healthy boundaries.",
+      "Moon-Saturn": "Self-control, thrift, practical realism, and endurance. Overcome past emotional grooves through constructive goals and steady discipline.",
+      "Moon-Rahu": "Instinctive awareness of public trends and opportunities. Favourable for business, management, public relations, and connecting with masses.",
+      "Moon-Ketu": "Emotional solitude and deep introspection. When channeled with discipline, builds determination and spiritual detachment.",
+      "Mars-Mercury": "Abundant mental energy, sharp wits, persuasive logic, and straightforward speech. Strong for investigators, debaters, and writers; avoid heated arguments.",
+      "Mars-Jupiter": "High energy, ambition, sharp decision-making, and result-oriented drive. Strong for competitive exams, enterprise, and leadership; watch impulsive spending.",
+      "Mars-Venus": "Creative vitality, emotional warmth, and strong romantic or artistic drive. Channel passion into creative arts and balanced relationships rather than haste.",
+      "Mars-Saturn": "Capacity for hard work, endurance, and balance under tough situations when disciplined. Channel restrained energy steadily to avoid sudden frustration.",
+      "Mars-Rahu": "High physical drive, boldness, and attraction to intense or athletic pursuits. Avoid impulsive crowds and stay clear-headed in alliances.",
+      "Mars-Ketu": "Independent, solitary action and sharp focus. Balance decisive action with patience so frustration does not antagonize well-wishers.",
+      "Mercury-Jupiter": "Sound common sense, broad-mindedness, wealth of ideas, and strong oratory power. Drawn to law, philosophy, teaching, and higher education.",
+      "Mercury-Venus": "Grace in speech and writing, artistic and poetic intellect, and natural diplomacy. Lighthearted, social, and appreciative of refinement.",
+      "Mercury-Saturn": "Logical, scientific, foresighted, and thorough thinking. Strong for engineering, architecture, design, and mathematics; avoid over-criticism.",
+      "Mercury-Rahu": "Exchange of ideas, persuasive communication, and intellectual leadership. Skilled at assessing circumstances and aligning with modern trends.",
+      "Mercury-Ketu": "Original, independent thinking and sharp intuition. Relies on personal verification rather than blind acceptance; keep speech diplomatic.",
+      "Jupiter-Venus": "Sociableness, generosity, optimism, and peacemaking ability. Cheerful, sympathetic, and drawn to arts, philosophy, and social causes.",
+      "Jupiter-Saturn": "Practicality in finances, perseverance, and interest in law or administration. Blends expansion with structure to build things of lasting value.",
+      "Jupiter-Rahu": "Good connections, sociableness, and sharp awareness of material opportunities. Keep ethics and transparency central in all dealings.",
+      "Jupiter-Ketu": "Independent, critical thinker who looks beyond surface conventions toward subtle spirituality and deeper philosophical truth.",
+      "Venus-Saturn": "Sense of form, structure, rhythm, and lasting loyalty in partnerships. Strong for arts, music, architecture, and committed long-term bonds.",
+      "Venus-Rahu": "Cordiality, warm-heartedness, and charm in romance, money, and partnerships. Honour commitments and avoid excess.",
+      "Venus-Ketu": "Deep, selfless care for those in need, paired with unconventional or detached romantic outlook. Cultivate open emotional expression.",
+      "Saturn-Rahu": "Requires patience and adaptability to modern trends. Steady, disciplined effort overcomes feelings of isolation or delay.",
+      "Saturn-Ketu": "Deep concentration, love of solitude, and meditative or research power. Stay flexible so rigid habits do not block opportunities."
+    };
+
+    const REMEDIES_DB = {
+      Sun: [
+        "Begin important tasks after eating something sweet and then drinking water.",
+        "Do not accept anything as charity or alms.",
+        "Worship Lord Vishnu.",
+        "Offer a copper coin to a flowing river.",
+        "If there is marital discord or frequent quarrelling, extinguish a fire using raw milk."
+      ],
+      Moon: [
+        "Seek your mother's blessings by touching her feet.",
+        "Receive a piece of solid silver as a gift from your mother.",
+        "Avoid getting married at the age of 24.",
+        "If the Moon is placed in Aries (Mesha Rashi), avoid conducting business involving milk and dairy products.",
+        "If the Moon is placed in Aquarius (Kumbha Rashi), worship Lord Shiva and chant 'Om Namah Shivaya'.",
+        "Keep a glass filled with water near your head while sleeping and pour it at the roots of an acacia (Kikar) tree the next morning."
+      ],
+      Mars: [
+        "Observe a fast on Tuesdays and offer vermilion (Sindoor) to Lord Hanuman.",
+        "Offer red lentils (Masoor Dal) or honey to a flowing river.",
+        "Help your brothers whenever possible and avoid quarrelling with or upsetting them."
+      ],
+      Mercury: [
+        "Feed cows with green fodder or fresh grass.",
+        "Offer a copper coin with a hole in it to a flowing river.",
+        "Avoid accepting or wearing talismans (Tabeez).",
+        "Clean your teeth daily using alum (Fitkari).",
+        "Wear a copper coin around your neck."
+      ],
+      Jupiter: [
+        "Consume saffron (Kesar) or apply a paste of saffron/turmeric to your forehead.",
+        "Always show respect toward a Peepal tree and never cut it down.",
+        "Place saffron, gold, white chickpeas, and turmeric in a yellow cloth and offer it at a sacred place or temple.",
+        "Offer food to girls below the age of nine.",
+        "Wear solid gold jewellery around your neck.",
+        "Water a Peepal tree for 43 consecutive days."
+      ],
+      Venus: [
+        "Use perfume, fragrance, creams, and incense on Fridays.",
+        "Worship Goddess Lakshmi.",
+        "Offer curd, pure desi ghee, and camphor at a sacred place.",
+        "Offer a blue flower into a drain for 43 consecutive days."
+      ],
+      Saturn: [
+        "Feed crows for 43 consecutive days.",
+        "Pour mustard oil onto the ground every morning after sunrise for 43 consecutive days.",
+        "Feed dogs and crows with baked chapatis smeared with mustard oil.",
+        "Donate iron or iron articles."
+      ],
+      Rahu: [
+        "Offer barley (Jau) or approximately 400 grams of wheat to a clean, naturally flowing river or canal.",
+        "Offer cooked red lentils (Masoor Dal) to sanitation workers or help them.",
+        "Donate radishes.",
+        "Keep fennel seeds (Saunf) or sugar in a small red bag under your pillow while sleeping.",
+        "Carry a square-shaped silver plate with you.",
+        "Eat in the kitchen while the cooking fire is burning."
+      ],
+      Ketu: [
+        "Keep or regularly feed a black-and-white dog.",
+        "Feed chapatis to dogs.",
+        "Donate sesame seeds or a black-and-white woollen blanket at a religious place or temple.",
+        "Apply saffron (Kesar) to your forehead.",
+        "Perform Ganesh Puja, as worshipping Lord Ganesha is considered beneficial."
+      ]
+    };
+
+    /* 2. OFFLINE INDIAN CITIES DATABASE (105+ Cities) */
+    const INDIAN_CITIES = [
+      ["New Delhi","Delhi",28.6139,77.2090],["Mumbai","Maharashtra",19.0760,72.8777],
+      ["Bengaluru","Karnataka",12.9716,77.5946],["Hyderabad","Telangana",17.3850,78.4867],
+      ["Chennai","Tamil Nadu",13.0827,80.2707],["Kolkata","West Bengal",22.5726,88.3639],
+      ["Pune","Maharashtra",18.5204,73.8567],["Ahmedabad","Gujarat",23.0225,72.5714],
+      ["Jaipur","Rajasthan",26.9124,75.7873],["Lucknow","Uttar Pradesh",26.8467,80.9462],
+      ["Kanpur","Uttar Pradesh",26.4499,80.3319],["Varanasi","Uttar Pradesh",25.3176,82.9739],
+      ["Prayagraj","Uttar Pradesh",25.4358,81.8463],["Agra","Uttar Pradesh",27.1767,78.0081],
+      ["Noida","Uttar Pradesh",28.5355,77.3910],["Ghaziabad","Uttar Pradesh",28.6692,77.4538],
+      ["Meerut","Uttar Pradesh",28.9845,77.7064],["Gorakhpur","Uttar Pradesh",26.7606,83.3732],
+      ["Ayodhya","Uttar Pradesh",26.7922,82.1998],["Mathura","Uttar Pradesh",27.4924,77.6737],
+      ["Bareilly","Uttar Pradesh",28.3670,79.4304],["Aligarh","Uttar Pradesh",27.8974,78.0880],
+      ["Surat","Gujarat",21.1702,72.8311],["Vadodara","Gujarat",22.3072,73.1812],
+      ["Rajkot","Gujarat",22.3039,70.8022],["Gandhinagar","Gujarat",23.2156,72.6369],
+      ["Bhavnagar","Gujarat",21.7645,72.1519],["Nagpur","Maharashtra",21.1458,79.0882],
+      ["Nashik","Maharashtra",19.9975,73.7898],["Thane","Maharashtra",19.2183,72.9781],
+      ["Aurangabad","Maharashtra",19.8762,75.3433],["Kolhapur","Maharashtra",16.7050,74.2433],
+      ["Solapur","Maharashtra",17.6599,75.9064],["Patna","Bihar",25.5941,85.1376],
+      ["Gaya","Bihar",24.7914,85.0002],["Muzaffarpur","Bihar",26.1197,85.3910],
+      ["Bhagalpur","Bihar",25.2425,86.9842],["Indore","Madhya Pradesh",22.7196,75.8577],
+      ["Bhopal","Madhya Pradesh",23.2599,77.4126],["Jabalpur","Madhya Pradesh",23.1815,79.9864],
+      ["Gwalior","Madhya Pradesh",26.2183,78.1828],["Ujjain","Madhya Pradesh",23.1765,75.7885],
+      ["Jodhpur","Rajasthan",26.2389,73.0243],["Udaipur","Rajasthan",24.5854,73.7125],
+      ["Kota","Rajasthan",25.2138,75.8648],["Ajmer","Rajasthan",26.4499,74.6399],
+      ["Bikaner","Rajasthan",28.0229,73.3119],["Chandigarh","Chandigarh",30.7333,76.7794],
+      ["Amritsar","Punjab",31.6340,74.8723],["Ludhiana","Punjab",30.9010,75.8573],
+      ["Jalandhar","Punjab",31.3260,75.5762],["Patiala","Punjab",30.3398,76.3869],
+      ["Gurugram","Haryana",28.4595,77.0266],["Faridabad","Haryana",28.4089,77.3178],
+      ["Panipat","Haryana",29.3909,76.9635],["Ambala","Haryana",30.3782,76.7767],
+      ["Hisar","Haryana",29.1492,75.7217],["Shimla","Himachal Pradesh",31.1048,77.1734],
+      ["Dharamshala","Himachal Pradesh",32.2190,76.3234],["Dehradun","Uttarakhand",30.3165,78.0322],
+      ["Haridwar","Uttarakhand",29.9457,78.1642],["Rishikesh","Uttarakhand",30.0869,78.2676],
+      ["Nainital","Uttarakhand",29.3919,79.4542],["Srinagar","Jammu & Kashmir",34.0837,74.7973],
+      ["Jammu","Jammu & Kashmir",32.7266,74.8570],["Leh","Ladakh",34.1526,77.5771],
+      ["Ranchi","Jharkhand",23.3441,85.3096],["Jamshedpur","Jharkhand",22.8046,86.2029],
+      ["Dhanbad","Jharkhand",23.7957,86.4304],["Bhubaneswar","Odisha",20.2961,85.8245],
+      ["Cuttack","Odisha",20.4625,85.8830],["Puri","Odisha",19.8135,85.8312],
+      ["Rourkela","Odisha",22.2604,84.8536],["Raipur","Chhattisgarh",21.2514,81.6296],
+      ["Bilaspur","Chhattisgarh",22.0797,82.1391],["Siliguri","West Bengal",26.7271,88.3953],
+      ["Durgapur","West Bengal",23.5204,87.3119],["Howrah","West Bengal",22.5958,88.2636],
+      ["Guwahati","Assam",26.1445,91.7362],["Dibrugarh","Assam",27.4728,94.9120],
+      ["Silchar","Assam",24.8333,92.7789],["Shillong","Meghalaya",25.5788,91.8933],
+      ["Imphal","Manipur",24.8170,93.9368],["Aizawl","Mizoram",23.7271,92.7176],
+      ["Agartala","Tripura",23.8315,91.2868],["Kohima","Nagaland",25.6751,94.1086],
+      ["Itanagar","Arunachal Pradesh",27.0844,93.6053],["Gangtok","Sikkim",27.3389,88.6065],
+      ["Visakhapatnam","Andhra Pradesh",17.6868,83.2185],["Vijayawada","Andhra Pradesh",16.5062,80.6480],
+      ["Tirupati","Andhra Pradesh",13.6288,79.4192],["Guntur","Andhra Pradesh",16.3067,80.4365],
+      ["Warangal","Telangana",17.9689,79.5941],["Mysuru","Karnataka",12.2958,76.6394],
+      ["Mangaluru","Karnataka",12.9141,74.8560],["Hubballi","Karnataka",15.3647,75.1240],
+      ["Belagavi","Karnataka",15.8497,74.4977],["Coimbatore","Tamil Nadu",11.0168,76.9558],
+      ["Madurai","Tamil Nadu",9.9252,78.1198],["Tiruchirappalli","Tamil Nadu",10.7905,78.7047],
+      ["Salem","Tamil Nadu",11.6643,78.1460],["Kochi","Kerala",9.9312,76.2673],
+      ["Thiruvananthapuram","Kerala",8.5241,76.9366],["Kozhikode","Kerala",11.2588,75.7804],
+      ["Thrissur","Kerala",10.5276,76.2144],["Panaji","Goa",15.4909,73.8278],
+      ["Puducherry","Puducherry",11.9416,79.8083],["Port Blair","Andaman & Nicobar",11.6234,92.7265]
+    ];
+
+    /* 3. ASTROLOGICAL CONSTANTS */
+    const SIGNS = [
+      { id:0, name:"Aries", hi:"Mesha", lord:"Mars" }, { id:1, name:"Taurus", hi:"Vrishabha", lord:"Venus" },
+      { id:2, name:"Gemini", hi:"Mithuna", lord:"Mercury" }, { id:3, name:"Cancer", hi:"Karka", lord:"Moon" },
+      { id:4, name:"Leo", hi:"Simha", lord:"Sun" }, { id:5, name:"Virgo", hi:"Kanya", lord:"Mercury" },
+      { id:6, name:"Libra", hi:"Tula", lord:"Venus" }, { id:7, name:"Scorpio", hi:"Vrishchika", lord:"Mars" },
+      { id:8, name:"Sagittarius", hi:"Dhanu", lord:"Jupiter" }, { id:9, name:"Capricorn", hi:"Makara", lord:"Saturn" },
+      { id:10, name:"Aquarius", hi:"Kumbha", lord:"Saturn" }, { id:11, name:"Pisces", hi:"Meena", lord:"Jupiter" }
+    ];
+
+    const NAKSHATRAS = [
+      ["Ashwini","Ketu"],["Bharani","Venus"],["Krittika","Sun"],["Rohini","Moon"],
+      ["Mrigashira","Mars"],["Ardra","Rahu"],["Punarvasu","Jupiter"],["Pushya","Saturn"],
+      ["Ashlesha","Mercury"],["Magha","Ketu"],["Purva Phalguni","Venus"],["Uttara Phalguni","Sun"],
+      ["Hasta","Moon"],["Chitra","Mars"],["Swati","Rahu"],["Vishakha","Jupiter"],
+      ["Anuradha","Saturn"],["Jyeshtha","Mercury"],["Mula","Ketu"],["Purva Ashadha","Venus"],
+      ["Uttara Ashadha","Sun"],["Shravana","Moon"],["Dhanishta","Mars"],["Shatabhisha","Rahu"],
+      ["Purva Bhadrapada","Jupiter"],["Uttara Bhadrapada","Saturn"],["Revati","Mercury"]
+    ];
+
+    const PLANET_META = {
+      Sun:     { abbr:"Su", exaltSign:0, debilSign:6, own:[4], mool:{sign:4,min:0,max:20} },
+      Moon:    { abbr:"Mo", exaltSign:1, debilSign:7, own:[3], mool:{sign:1,min:3,max:30} },
+      Mars:    { abbr:"Ma", exaltSign:9, debilSign:3, own:[0,7], mool:{sign:0,min:0,max:12} },
+      Mercury: { abbr:"Me", exaltSign:5, debilSign:11, own:[2,5], mool:{sign:5,min:15,max:20} },
+      Jupiter: { abbr:"Ju", exaltSign:3, debilSign:9, own:[8,11], mool:{sign:8,min:0,max:10} },
+      Venus:   { abbr:"Ve", exaltSign:11, debilSign:5, own:[1,6], mool:{sign:6,min:0,max:15} },
+      Saturn:  { abbr:"Sa", exaltSign:6, debilSign:0, own:[9,10], mool:{sign:10,min:0,max:20} },
+      Rahu:    { abbr:"Ra", exaltSign:1, debilSign:7, own:[], mool:null },
+      Ketu:    { abbr:"Ke", exaltSign:7, debilSign:1, own:[], mool:null }
+    };
+
+    const FRIENDSHIP = {
+      Sun:     { friends:["Moon","Mars","Jupiter"], neutral:["Mercury"], enemies:["Venus","Saturn"] },
+      Moon:    { friends:["Sun","Mercury"], neutral:["Mars","Jupiter","Venus","Saturn"], enemies:[] },
+      Mars:    { friends:["Sun","Moon","Jupiter"], neutral:["Venus","Saturn"], enemies:["Mercury"] },
+      Mercury: { friends:["Sun","Venus"], neutral:["Mars","Jupiter","Saturn"], enemies:["Moon"] },
+      Jupiter: { friends:["Sun","Moon","Mars"], neutral:["Saturn"], enemies:["Mercury","Venus"] },
+      Venus:   { friends:["Mercury","Saturn"], neutral:["Mars","Jupiter"], enemies:["Sun","Moon"] },
+      Saturn:  { friends:["Mercury","Venus"], neutral:["Jupiter"], enemies:["Sun","Moon","Mars"] },
+      Rahu:    { friends:["Mercury","Venus","Saturn"], neutral:["Jupiter"], enemies:["Sun","Moon","Mars"] },
+      Ketu:    { friends:["Mars","Venus","Saturn"], neutral:["Mercury","Jupiter"], enemies:["Sun","Moon"] }
+    };
+
+    const VIMSHOTTARI = [
+      { lord:"Ketu", years:7 }, { lord:"Venus", years:20 }, { lord:"Sun", years:6 },
+      { lord:"Moon", years:10 }, { lord:"Mars", years:7 }, { lord:"Rahu", years:18 },
+      { lord:"Jupiter", years:16 }, { lord:"Saturn", years:19 }, { lord:"Mercury", years:17 }
+    ];
+
+    const KARAKA_INFO = [
+      { code:"AK", name:"Atmakaraka", role:"Soul & Core Life Lesson" },
+      { code:"AmK", name:"Amatyakaraka", role:"Career & Mentorship" },
+      { code:"BK", name:"Bhratrikaraka", role:"Siblings, Gurus & Courage" },
+      { code:"MK", name:"Matrukaraka", role:"Mother, Home & Comfort" },
+      { code:"PK", name:"Putrakaraka", role:"Children & Creativity" },
+      { code:"GK", name:"Gnatikaraka", role:"Obstacles & Competition" },
+      { code:"DK", name:"Darakaraka", role:"Spouse & Partnerships" }
+    ];
+
+    const TITHI_NAMES = ["Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Purnima","Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Amavasya"];
+    const YOGA_NAMES = ["Vishkambha","Priti","Ayushman","Saubhagya","Shobhana","Atiganda","Sukarma","Dhriti","Shula","Ganda","Vriddhi","Dhruva","Vyaghata","Harshana","Vajra","Siddhi","Vyatipata","Variyan","Parigha","Shiva","Siddha","Sadhya","Shubha","Shukla","Brahma","Indra","Vaidhriti"];
+
+    /* 4. ASTRONOMICAL ENGINE */
+    const DEG2RAD = Math.PI / 180, RAD2DEG = 180 / Math.PI;
+    const norm360 = x => { let r = x % 360; return r < 0 ? r + 360 : r; };
+    const norm180 = x => { let r = norm360(x); return r > 180 ? r - 360 : r; };
+    const sinD = d => Math.sin(d * DEG2RAD);
+    const cosD = d => Math.cos(d * DEG2RAD);
+
+    function formatDMS(deg) {
+      const d = norm360(deg), D = Math.floor(d), mFloat = (d - D) * 60, M = Math.floor(mFloat), S = Math.round((mFloat - M) * 60);
+      return S === 60 ? `${D}° ${String(M+1).padStart(2,'0')}' 00"` : `${D}° ${String(M).padStart(2,'0')}' ${String(S).padStart(2,'0')}"`;
+    }
+    function formatDegShort(deg) {
+      const d = Math.floor(deg), m = Math.floor((deg - d) * 60);
+      return `${d}°${String(m).padStart(2,'0')}'`;
+    }
+    function parseDDMMYYYY(str) {
+      const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((str || "").trim());
+      if (!m) return null;
+      const dy = parseInt(m[1], 10), mo = parseInt(m[2], 10), yr = parseInt(m[3], 10);
+      const dt = new Date(yr, mo - 1, dy);
+      if (yr < 1900 || yr > 2100 || dt.getFullYear() !== yr || dt.getMonth() !== mo - 1 || dt.getDate() !== dy) return null;
+      return { dy, mo, yr };
+    }
+    function autoFormatDateInput(el) {
+      el.addEventListener("input", () => {
+        let v = el.value.replace(/\D/g, "").slice(0, 8);
+        if (v.length >= 5) v = v.slice(0, 2) + "/" + v.slice(2, 4) + "/" + v.slice(4);
+        else if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
+        el.value = v;
+      });
+    }
+    function istToJD(year, month, day, hour, minute, second) {
+      const utcMs = Date.UTC(year, month - 1, day, hour, minute, second) - 5.5 * 3600000;
+      const d = new Date(utcMs);
+      let Y = d.getUTCFullYear(), M = d.getUTCMonth() + 1;
+      const D = d.getUTCDate() + (d.getUTCHours() + d.getUTCMinutes()/60 + d.getUTCSeconds()/3600) / 24;
+      if (M <= 2) { Y -= 1; M += 12; }
+      const A = Math.floor(Y / 100), B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + D + B - 1524.5;
+    }
+    function jdToDateIST(jd) { return new Date((jd - 2440587.5) * 86400000 + 5.5 * 3600000); }
+    function formatDateIST(dateObj) {
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      return `${String(dateObj.getUTCDate()).padStart(2,'0')} ${months[dateObj.getUTCMonth()]} ${dateObj.getUTCFullYear()}`;
+    }
+
+    function calcNutation(T) {
+      const omega = norm360(125.04452 - 1934.136261 * T + 0.0020708 * T * T);
+      const L = norm360(280.4665 + 36000.7698 * T), Lp = norm360(218.3165 + 481267.8813 * T);
+      const dPsi = (-17.20 * sinD(omega) - 1.32 * sinD(2 * L) - 0.23 * sinD(2 * Lp) + 0.21 * sinD(2 * omega)) / 3600;
+      const dEps = (9.20 * cosD(omega) + 0.57 * cosD(2 * L) + 0.10 * cosD(2 * Lp) - 0.09 * cosD(2 * omega)) / 3600;
+      const eps0 = 23.43929111 - (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600;
+      return { dPsi, dEps, trueEps: eps0 + dEps };
+    }
+    function calcLahiriAyanamsa(jd) {
+      const T = (jd - 2451545.0) / 36525.0;
+      return 23.8570923 + (5029.0966 * T + 1.11113 * T * T) / 3600.0 + calcNutation(T).dPsi;
+    }
+    function calcKPAyanamsa(jd) { return calcLahiriAyanamsa(jd) - 0.1000; }
+
+    function calcSunTropical(jd) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+      const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
+      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * sinD(M) + (0.019993 - 0.000101 * T) * sinD(2 * M) + 0.000289 * sinD(3 * M);
+      const omega = 125.04 - 1934.136 * T;
+      return { lon: norm360(L0 + C - 0.00569 - 0.00478 * sinD(omega)), lat: 0 };
+    }
+
+    function calcMoonTropical(jd) {
+      const T = (jd - 2451545.0) / 36525.0, T2 = T*T, T3 = T2*T, T4 = T3*T;
+      const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T2 + T3 / 538841 - T4 / 65194000);
+      const D  = norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T2 + T3 / 545868 - T4 / 113065000);
+      const M  = norm360(357.5291092 + 35999.0502909 * T - 0.0001536 * T2 + T3 / 24490000);
+      const Mp = norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T2 + T3 / 69699 - T4 / 14712000);
+      const F  = norm360(93.2720950 + 483202.0175233 * T - 0.0036539 * T2 - T3 / 3526000 + T4 / 863310000);
+      const A1 = norm360(119.75 + 131.849 * T), A2 = norm360(53.09 + 479264.290 * T);
+      const E = 1 - 0.002516 * T - 0.0000074 * T2, E2 = E * E;
+      const lonTerms = [
+        [0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],
+        [0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],
+        [0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],
+        [0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],
+        [2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],
+        [4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],
+        [1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],
+        [2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892]
+      ];
+      let sumL = 0;
+      for (const [cD, cM, cMp, cF, amp] of lonTerms) {
+        const mult = Math.abs(cM) === 1 ? E : (Math.abs(cM) === 2 ? E2 : 1);
+        sumL += amp * mult * sinD(cD * D + cM * M + cMp * Mp + cF * F);
+      }
+      sumL += 3958 * sinD(A1) + 1962 * sinD(Lp - F) + 318 * sinD(A2);
+      return { lon: norm360(Lp + sumL / 1000000 + calcNutation(T).dPsi), lat: 0 };
+    }
+
+    const ORBITAL_ELEMENTS = {
+      Mercury: [0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081],
+      Venus:   [0.72333566, 0.00000390, 0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418],
+      Earth:   [1.00000261, 0.00000562, 0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0.0, 0.0],
+      Mars:    [1.52371034, 0.00001847, 0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343],
+      Jupiter: [5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106],
+      Saturn:  [9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794]
+    };
+
+    function solveHeliocentric(name, T) {
+      const el = ORBITAL_ELEMENTS[name];
+      const a = el[0] + el[1]*T, e = el[2] + el[3]*T, I = el[4] + el[5]*T;
+      const L = el[6] + el[7]*T, wBar = el[8] + el[9]*T, Om = el[10] + el[11]*T, w = wBar - Om;
+      let M = norm180(L - wBar);
+      if (name === "Jupiter") M += -0.00012452*T*T + 0.06064060*cosD(38.35125*T) - 0.35635438*sinD(38.35125*T);
+      else if (name === "Saturn") M += 0.00025899*T*T - 0.13434469*cosD(38.35125*T) + 0.87320147*sinD(38.35125*T);
+      const Mrad = M * DEG2RAD;
+      let E = Mrad + e * Math.sin(Mrad);
+      for (let i = 0; i < 8; i++) {
+        const dE = (E - e * Math.sin(E) - Mrad) / (1 - e * Math.cos(E));
+        E -= dE; if (Math.abs(dE) < 1e-9) break;
+      }
+      const xp = a * (Math.cos(E) - e), yp = a * Math.sqrt(1 - e * e) * Math.sin(E);
+      const cW = cosD(w), sW = sinD(w), cO = cosD(Om), sO = sinD(Om), cI = cosD(I), sI = sinD(I);
+      return {
+        x: (cW*cO - sW*sO*cI)*xp + (-sW*cO - cW*sO*cI)*yp,
+        y: (cW*sO + sW*cO*cI)*xp + (-sW*sO + cW*cO*cI)*yp,
+        z: (sW*sI)*xp + (cW*sI)*yp
+      };
+    }
+
+    function calcPlanetTropical(name, jd) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const earth = solveHeliocentric("Earth", T), p = solveHeliocentric(name, T);
+      const dx = p.x - earth.x, dy = p.y - earth.y, dz = p.z - earth.z;
+      const prec = (5028.796195 * T + 1.1054348 * T * T) / 3600.0;
+      return { lon: norm360(Math.atan2(dy, dx) * RAD2DEG + prec + calcNutation(T).dPsi), lat: Math.asin(dz / Math.sqrt(dx*dx+dy*dy+dz*dz)) * RAD2DEG };
+    }
+
+    function calcRahuTropical(jd, nodeType) {
+      const T = (jd - 2451545.0) / 36525.0, T2 = T*T, T3 = T2*T;
+      const meanNode = norm360(125.0445479 - 1934.1362891 * T + 0.0020754 * T2 + T3 / 467441);
+      const { dPsi } = calcNutation(T);
+      if (nodeType !== "true") return { lon: norm360(meanNode + dPsi), lat: 0 };
+      const D = norm360(297.8501921 + 445267.1114034 * T), M = norm360(357.5291092 + 35999.0502909 * T);
+      const Mp = norm360(134.9633964 + 477198.8675055 * T), F = norm360(93.2720950 + 483202.0175233 * T);
+      const corr = -1.4979*sinD(2*(D-F)) - 0.1500*sinD(M) - 0.1226*sinD(2*D) + 0.1176*sinD(2*F) - 0.0801*sinD(2*(Mp-F));
+      return { lon: norm360(meanNode + corr + dPsi), lat: 0 };
+    }
+
+    function calcHouses(jd, latDeg, lonDeg, ayanamsaDeg) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const { dPsi, trueEps } = calcNutation(T);
+      const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T - T * T * T / 38710000);
+      const lst = norm360(gmst + dPsi * cosD(trueEps) + lonDeg);
+      const eps = trueEps * DEG2RAD, phi = latDeg * DEG2RAD, ramc = lst * DEG2RAD;
+      let mcTrop = norm360(Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(eps)) * RAD2DEG);
+      if (Math.abs(norm180(mcTrop - lst)) > 90) mcTrop = norm360(mcTrop + 180);
+      const ascTrop = norm360(Math.atan2(Math.cos(ramc), -(Math.sin(ramc)*Math.cos(eps) + Math.tan(phi)*Math.sin(eps))) * RAD2DEG);
+
+      function placidusCusp(off, f, noct) {
+        let lon = norm360(lst + off);
+        for (let i = 0; i < 12; i++) {
+          const sinDec = Math.sin(lon * DEG2RAD) * Math.sin(eps);
+          const tanDec = sinDec / Math.sqrt(Math.max(1e-9, 1 - sinDec * sinDec));
+          const ad = Math.asin(Math.max(-0.999, Math.min(0.999, Math.tan(phi) * tanDec))) * RAD2DEG;
+          const targetRA = noct ? norm360(lst + 180 - f * (90 - ad)) : norm360(lst + f * (90 + ad));
+          let nextLon = norm360(Math.atan2(Math.sin(targetRA * DEG2RAD), Math.cos(targetRA * DEG2RAD) * Math.cos(eps)) * RAD2DEG);
+          if (Math.abs(norm180(nextLon - targetRA)) > 90) nextLon = norm360(nextLon + 180);
+          if (Math.abs(norm180(nextLon - lon)) < 1e-4) { lon = nextLon; break; }
+          lon = nextLon;
+        }
+        return lon;
+      }
+
+      const c10 = mcTrop, c1 = ascTrop, c11 = placidusCusp(30, 1/3, false), c12 = placidusCusp(60, 2/3, false), c2 = placidusCusp(120, 2/3, true), c3 = placidusCusp(150, 1/3, true);
+      const tropCusps = [c1, c2, c3, norm360(c10+180), norm360(c11+180), norm360(c12+180), norm360(c1+180), norm360(c2+180), norm360(c3+180), c10, c11, c12];
+      const sidCusps = tropCusps.map(c => norm360(c - ayanamsaDeg));
+      return { ascSidereal: sidCusps[0], placidusSidereal: sidCusps };
+    }
+
+    function calcKPSub(lonDeg) {
+      const lon = norm360(lonDeg), signIdx = Math.floor(lon / 30), nakIdx = Math.floor(lon / (360 / 27));
+      const nakLord = NAKSHATRAS[nakIdx][1], degInNak = lon - nakIdx * (360 / 27);
+      const startIdx = VIMSHOTTARI.findIndex(v => v.lord === nakLord);
+      let acc = 0, subLord = nakLord;
+      for (let i = 0; i < 9; i++) {
+        const item = VIMSHOTTARI[(startIdx + i) % 9];
+        const span = (item.years / 120) * (360 / 27);
+        if (degInNak <= acc + span + 1e-9) { subLord = item.lord; break; }
+        acc += span;
+      }
+      return { signLord: SIGNS[signIdx].lord, starLord: nakLord, subLord };
+    }
+
+    function calcNavamshaSign(lonDeg) {
+      const lon = norm360(lonDeg), signIdx = Math.floor(lon / 30), padaInSign = Math.floor((lon % 30) / (30 / 9));
+      return ([0, 9, 6, 3][signIdx % 4] + padaInSign) % 12;
+    }
+
+    function computeSiderealPositions(jd, ayanamsaDeg, nodeType) {
+      const rahuT = calcRahuTropical(jd, nodeType);
+      const raw = {
+        Sun: calcSunTropical(jd), Moon: calcMoonTropical(jd),
+        Mars: calcPlanetTropical("Mars", jd), Mercury: calcPlanetTropical("Mercury", jd),
+        Jupiter: calcPlanetTropical("Jupiter", jd), Venus: calcPlanetTropical("Venus", jd),
+        Saturn: calcPlanetTropical("Saturn", jd), Rahu: rahuT, Ketu: { lon: norm360(rahuT.lon + 180), lat: 0 }
+      };
+      const out = {};
+      for (const [k, v] of Object.entries(raw)) out[k] = { lon: norm360(v.lon - ayanamsaDeg), lat: v.lat };
+      return out;
+    }
+
+    function calcVimshottari(birthJD, moonLon, yearLen, refJD) {
+      const nakSpan = 360 / 27, nakIdx = Math.floor(moonLon / nakSpan), fracRem = 1 - ((moonLon % nakSpan) / nakSpan);
+      const startLord = NAKSHATRAS[nakIdx][1], startIdx = VIMSHOTTARI.findIndex(v => v.lord === startLord);
+      const mahadashas = [];
+      let cursor = birthJD;
+      for (let i = 0; i < 9; i++) {
+        const item = VIMSHOTTARI[(startIdx + i) % 9];
+        const fullDays = item.years * yearLen, durDays = i === 0 ? fullDays * fracRem : fullDays;
+        const mdStart = cursor, mdEnd = cursor + durDays, theoStart = mdEnd - fullDays;
+        const antardashas = [];
+        let adCursor = theoStart;
+        const mdIdx = (startIdx + i) % 9;
+        for (let j = 0; j < 9; j++) {
+          const adItem = VIMSHOTTARI[(mdIdx + j) % 9];
+          const adDays = (item.years * adItem.years / 120) * yearLen, adStart = adCursor, adEnd = adStart + adDays;
+          adCursor = adEnd;
+          if (adEnd <= birthJD) continue;
+          const pds = [];
+          let pdCursor = adStart;
+          const adIdx = (mdIdx + j) % 9;
+          for (let k = 0; k < 9; k++) {
+            const pdItem = VIMSHOTTARI[(adIdx + k) % 9];
+            const pdDays = (adDays * pdItem.years) / 120, pdStart = pdCursor, pdEnd = pdStart + pdDays;
+            pdCursor = pdEnd;
+            if (pdEnd <= birthJD) continue;
+            pds.push({ lord: pdItem.lord, startJD: Math.max(pdStart, birthJD), endJD: pdEnd, isCurrent: refJD >= Math.max(pdStart, birthJD) && refJD < pdEnd });
+          }
+          antardashas.push({ lord: adItem.lord, startJD: Math.max(adStart, birthJD), endJD: adEnd, isCurrent: refJD >= Math.max(adStart, birthJD) && refJD < adEnd, pratyantardashas: pds });
+        }
+        mahadashas.push({ lord: item.lord, years: item.years, startJD: mdStart, endJD: mdEnd, isCurrent: refJD >= mdStart && refJD < mdEnd, antardashas });
+        cursor = mdEnd;
+      }
+      const currentMD = mahadashas.find(m => m.isCurrent) || mahadashas[0];
+      const currentAD = currentMD.antardashas.find(a => a.isCurrent) || currentMD.antardashas[0];
+      const currentPD = currentAD.pratyantardashas.find(p => p.isCurrent) || currentAD.pratyantardashas[0];
+      return { birthBalanceYears: VIMSHOTTARI[startIdx].years * fracRem, birthLord: startLord, mahadashas, currentMD, currentAD, currentPD };
+    }
+
+    function getSaturnSignAtJD(jd) {
+      return Math.floor(norm360(calcPlanetTropical("Saturn", jd).lon - calcLahiriAyanamsa(jd)) / 30);
+    }
+    function refineIngress(lo, hi, signA) {
+      for (let i = 0; i < 14; i++) {
+        const mid = (lo + hi) / 2;
+        if (getSaturnSignAtJD(mid) === signA) lo = mid; else hi = mid;
+      }
+      return hi;
+    }
+    function calcSadeSatiAndDhaiya(birthJD, moonSignIdx, refJD) {
+      const risingSign = (moonSignIdx + 11) % 12, peakSign = moonSignIdx, settingSign = (moonSignIdx + 1) % 12;
+      const dhaiya4 = (moonSignIdx + 3) % 12, dhaiya8 = (moonSignIdx + 7) % 12;
+      const curSatSign = getSaturnSignAtJD(refJD);
+      let currentStatus = "Not Active", currentPhase = "None";
+      if (curSatSign === risingSign) { currentStatus = "Active"; currentPhase = "Rising (1st Phase — 12th from Moon)"; }
+      else if (curSatSign === peakSign) { currentStatus = "Active"; currentPhase = "Peak (2nd Phase — Over Natal Moon)"; }
+      else if (curSatSign === settingSign) { currentStatus = "Active"; currentPhase = "Setting (3rd Phase — 2nd from Moon)"; }
+      let dhaiyaStatus = "Not Active";
+      if (curSatSign === dhaiya4) dhaiyaStatus = "Active — Kantaka Shani (4th from Moon)";
+      else if (curSatSign === dhaiya8) dhaiyaStatus = "Active — Ashtama Shani (8th from Moon)";
+
+      const segments = [];
+      let prevJD = birthJD, prevSign = getSaturnSignAtJD(prevJD), segStart = prevJD;
+      const endScan = birthJD + 90 * 365.25;
+      for (let jd = birthJD + 20; jd <= endScan; jd += 20) {
+        const s = getSaturnSignAtJD(jd);
+        if (s !== prevSign) {
+          const ing = refineIngress(prevJD, jd, prevSign);
+          segments.push({ sign: prevSign, startJD: segStart, endJD: ing });
+          segStart = ing; prevSign = s;
+        }
+        prevJD = jd;
+      }
+      segments.push({ sign: prevSign, startJD: segStart, endJD: endScan });
+
+      return {
+        moonSign: SIGNS[moonSignIdx], curSatSign: SIGNS[curSatSign], currentStatus, currentPhase, dhaiyaStatus,
+        sadeSatiPeriods: segments.filter(s => s.sign === risingSign || s.sign === peakSign || s.sign === settingSign).map(s => ({
+          ...s, phase: s.sign === risingSign ? "Rising (12th)" : (s.sign === peakSign ? "Peak (1st)" : "Setting (2nd)"),
+          isCurrent: refJD >= s.startJD && refJD < s.endJD
+        }))
+      };
+    }
+
+    function generateKundaliData(input, settings) {
+      const pDob = parseDDMMYYYY(input.dob);
+      const tp = input.tob.split(":").map(Number);
+      const jd = istToJD(pDob.yr, pDob.mo, pDob.dy, tp[0] || 0, tp[1] || 0, tp[2] || 0);
+      const lahiriAyan = calcLahiriAyanamsa(jd);
+      const kpAyan = settings.kpAyanamsa === "kp" ? calcKPAyanamsa(jd) : lahiriAyan;
+      const houses = calcHouses(jd, input.lat, input.lon, lahiriAyan);
+      const kpHouses = calcHouses(jd, input.lat, input.lon, kpAyan);
+      const posNow = computeSiderealPositions(jd, lahiriAyan, settings.nodeType);
+      const posPrev = computeSiderealPositions(jd - 0.5, lahiriAyan, settings.nodeType);
+      const posNext = computeSiderealPositions(jd + 0.5, lahiriAyan, settings.nodeType);
+      const ascLon = houses.ascSidereal, ascSign = Math.floor(ascLon / 30), ascDeg = ascLon % 30, ascNavSign = calcNavamshaSign(ascLon);
+
+      const getChalitHouse = lon => Math.floor(norm360(lon - (ascLon - 15)) / 30) + 1;
+      const getPlacidusHouse = (lon, cusps) => {
+        for (let h = 0; h < 12; h++) {
+          if (norm360(lon - cusps[h]) < norm360(cusps[(h+1)%12] - cusps[h])) return h + 1;
+        }
+        return 1;
+      };
+
+      const grahaNames = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"];
+      const sunLon = posNow.Sun.lon, grahas = {};
+
+      grahaNames.forEach(name => {
+        const lon = posNow[name].lon, speed = norm180(posNext[name].lon - posPrev[name].lon);
+        const isRetro = (name === "Rahu" || name === "Ketu") ? true : (name === "Sun" || name === "Moon" ? false : speed < 0);
+        const signIdx = Math.floor(lon / 30), degInSign = lon % 30;
+        const d1House = ((signIdx - ascSign + 12) % 12) + 1, chalitHouse = getChalitHouse(lon);
+        const d9Sign = calcNavamshaSign(lon), d9House = ((d9Sign - ascNavSign + 12) % 12) + 1;
+        const nakIdx = Math.floor(lon / (360 / 27)), pada = Math.floor((lon - nakIdx * (360 / 27)) / (360 / 108)) + 1;
+        const [nakName, nakLord] = NAKSHATRAS[nakIdx];
+        const lordOf = [];
+        for (let h = 1; h <= 12; h++) if (SIGNS[(ascSign + h - 1) % 12].lord === name) lordOf.push(h);
+
+        const meta = PLANET_META[name], signLord = SIGNS[signIdx].lord;
+        let dignity = "Neutral";
+        if (signIdx === meta.exaltSign) dignity = "Exalted";
+        else if (signIdx === meta.debilSign) dignity = "Debilitated";
+        else if (meta.mool && signIdx === meta.mool.sign && degInSign >= meta.mool.min && degInSign <= meta.mool.max) dignity = "Mooltrikona";
+        else if (meta.own.includes(signIdx)) dignity = "Own Sign";
+        else if (FRIENDSHIP[name].friends.includes(signLord)) dignity = "Friendly";
+        else if (FRIENDSHIP[name].enemies.includes(signLord)) dignity = "Enemy";
+
+        let isCombust = false, sunDist = Math.abs(norm180(lon - sunLon));
+        if (name !== "Sun" && name !== "Rahu" && name !== "Ketu") {
+          const orb = name === "Moon" ? settings.comb.Moon : name === "Mars" ? settings.comb.Mars : name === "Mercury" ? (isRetro ? settings.comb.MercR : settings.comb.MercD) : name === "Jupiter" ? settings.comb.Jupiter : name === "Venus" ? (isRetro ? settings.comb.VenR : settings.comb.VenD) : settings.comb.Saturn;
+          if (sunDist <= orb) isCombust = true;
+        }
+
+        const kpLon = norm360(lon + (lahiriAyan - kpAyan));
+        grahas[name] = {
+          name, abbr: meta.abbr, lon, speed, isRetro,
+          signIdx, signName: SIGNS[signIdx].name, signHi: SIGNS[signIdx].hi, signLord,
+          degInSign, d1House, chalitHouse, d9Sign, d9House, nakName, nakLord, pada,
+          lordOf, dignity, isCombust, sunDist, isVargottama: signIdx === d9Sign,
+          isSandhi: degInSign <= settings.sandhiOrb || degInSign >= (30 - settings.sandhiOrb),
+          kpHouse: getPlacidusHouse(kpLon, kpHouses.placidusSidereal), kpSubs: calcKPSub(kpLon)
+        };
+      });
+
+      const diffSM = norm360(grahas.Moon.lon - grahas.Sun.lon), tithiIdx = Math.floor(diffSM / 12);
+      const yogaIdx = Math.floor(norm360(grahas.Sun.lon + grahas.Moon.lon) / (360 / 27));
+      const weekdays = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      const vara = weekdays[new Date(Date.UTC(pDob.yr, pDob.mo - 1, pDob.dy)).getUTCDay()];
+
+      const classical7 = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn"].map(n => grahas[n]).sort((a, b) => b.degInSign - a.degInSign);
+      const charaKarakas = classical7.map((g, idx) => ({ ...KARAKA_INFO[idx], planet: g }));
+
+      // Detect Conjunctions (2+ planets in same house/sign)
+      const conjunctions = [];
+      for (let i = 0; i < grahaNames.length; i++) {
+        for (let j = i + 1; j < grahaNames.length; j++) {
+          const p1 = grahas[grahaNames[i]], p2 = grahas[grahaNames[j]];
+          if (p1.d1House === p2.d1House) {
+            const key = `${p1.name}-${p2.name}`;
+            if (CONJUNCTIONS_DB[key]) {
+              conjunctions.push({ p1: p1.name, p2: p2.name, house: p1.d1House, sign: p1.signName, text: CONJUNCTIONS_DB[key] });
+            }
+          }
+        }
+      }
+
+      const aspectsFlat = [];
+      const houseAspectMatrix = Array.from({ length: 12 }, (_, i) => ({ house: i + 1, sign: SIGNS[(ascSign + i) % 12], occupants: [], aspects: [] }));
+      grahaNames.forEach(name => {
+        const g = grahas[name];
+        houseAspectMatrix[g.d1House - 1].occupants.push(g);
+        let offsets = [7];
+        if (name === "Mars") offsets = [4, 7, 8];
+        else if (name === "Jupiter") offsets = [5, 7, 9];
+        else if (name === "Saturn") offsets = [3, 7, 10];
+        else if (name === "Rahu") offsets = settings.nodeAspects === "none" ? [] : [5, 7, 9];
+        else if (name === "Ketu") offsets = settings.nodeAspects === "5-7-9" ? [5, 7, 9] : [];
+        offsets.forEach(off => {
+          const targetHouse = ((g.d1House + off - 2) % 12) + 1;
+          const targetSign = SIGNS[(ascSign + targetHouse - 1) % 12];
+          houseAspectMatrix[targetHouse - 1].aspects.push({ from: g, type: `${off}${off === 3 ? 'rd' : 'th'}` });
+          aspectsFlat.push({ planet: g, fromHouse: g.d1House, aspectType: `${off}${off === 3 ? 'rd' : 'th'} Aspect`, targetHouse, targetSign });
+        });
+      });
+
+      const yogaResults = detectYogasAndDoshas(grahas, ascSign, charaKarakas);
+
+      return {
+        input, settings, jd, calcTimestamp: new Date().toLocaleString(), lahiriAyan, kpAyan,
+        asc: { lon: ascLon, signIdx: ascSign, signName: SIGNS[ascSign].name, signHi: SIGNS[ascSign].hi, lord: SIGNS[ascSign].lord, degInSign: ascDeg, d9Sign: ascNavSign },
+        kpCusps: kpHouses.placidusSidereal.map((c, idx) => ({ house: idx + 1, lon: c, sign: SIGNS[Math.floor(c / 30)], ...calcKPSub(c) })),
+        grahas, conjunctions, yogaResults, panchang: { tithi: `${TITHI_NAMES[tithiIdx]} (${tithiIdx < 15 ? 'Shukla' : 'Krishna'})`, yoga: YOGA_NAMES[yogaIdx], vara },
+        charaKarakas, aspectsFlat, houseAspectMatrix,
+        dasha: calcVimshottari(jd, grahas.Moon.lon, settings.dashaYearLen, settings.refJD),
+        sadeSati: calcSadeSatiAndDhaiya(jd, grahas.Moon.signIdx, settings.refJD)
+      };
+    }
+
+    function getFullPlanetReading(g) {
+      const signText = (PLANET_IN_SIGNS[g.name] && PLANET_IN_SIGNS[g.name][g.signName]) || "";
+      const houseText = (PLANET_IN_HOUSES[g.name] && PLANET_IN_HOUSES[g.name][g.d1House]) || "";
+      const d9Note = g.isVargottama
+        ? `Vargottama in ${SIGNS[g.d9Sign].name} (same sign in D1 & D9), strengthening its results.`
+        : `Navamsha (D9) placement: ${SIGNS[g.d9Sign].name}.`;
+      return `<strong>In ${g.signName}:</strong> ${signText}<br><br><strong>In House ${g.d1House}:</strong> ${houseText}<br><br><em>${d9Note}</em>`;
+    }
+
+
+    /* 4B. YOGA & DOSHA DETECTION ENGINE (FROM YOGAS.TXT) */
+    function detectYogasAndDoshas(grahas, ascSign, charaKarakas) {
+      const G = grahas;
+      const phys7 = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn"].map(n => G[n]);
+      const benefics = ["Jupiter","Venus","Mercury"];
+      const malefics = ["Sun","Mars","Saturn","Rahu","Ketu"];
+      const kendras = [1, 4, 7, 10];
+      const trikonas = [1, 5, 9];
+      const dusthanas = [6, 8, 12];
+      const houseLord = h => SIGNS[(ascSign + h - 1) % 12].lord;
+      const dist = (fromH, toH) => ((toH - fromH + 12) % 12) + 1;
+      const inKendraFrom = (h1, h2) => kendras.includes(dist(h1, h2));
+      const isStrong = g => ["Exalted","Own Sign","Mooltrikona","Friendly"].includes(g.dignity);
+      const isOwnOrExalt = g => ["Exalted","Own Sign","Mooltrikona"].includes(g.dignity);
+      const isConjunct = (a, b) => a.d1House === b.d1House;
+      const isMutual7 = (a, b) => dist(a.d1House, b.d1House) === 7;
+      const isExchange = (a, b) => a.signLord === b.name && b.signLord === a.name && a.name !== b.name;
+      const isLinked = (a, b) => isConjunct(a, b) || isMutual7(a, b) || isExchange(a, b);
+
+      const yogas = [];
+      const addYoga = (name, category, formed, effect, isDosha = false) => {
+        yogas.push({ name, category, formed, effect, isDosha });
+      };
+
+      // --- MAJOR DOSHAS (ALWAYS EVALUATED FOR SUMMARY) ---
+      const doshaSummary = [];
+
+      // 1. Kuja (Manglik) Dosha
+      const manglikHouses = [1, 2, 4, 7, 8, 12];
+      const marsFromLagna = G.Mars.d1House;
+      const marsFromMoon = dist(G.Moon.d1House, G.Mars.d1House);
+      const isManglik = manglikHouses.includes(marsFromLagna) || manglikHouses.includes(marsFromMoon);
+      doshaSummary.push({
+        name: "Kuja (Manglik) Dosha",
+        present: isManglik,
+        formed: isManglik
+          ? `Mars is in House ${marsFromLagna} from Lagna and House ${marsFromMoon} from Moon (Manglik houses: 1, 2, 4, 7, 8, 12).`
+          : `Mars is in House ${marsFromLagna} from Lagna and House ${marsFromMoon} from Moon — outside Manglik houses.`,
+        effect: "Creates strong assertive energy in partnerships, requiring compatibility or cancellation for marital harmony."
+      });
+      if (isManglik) addYoga("Kuja (Manglik) Dosha", "Dosha", `Mars occupies House ${marsFromLagna} from Lagna / House ${marsFromMoon} from Moon.`, "Creates strong assertive energy in partnerships, requiring compatibility or cancellation for marital harmony.", true);
+
+      // 2. Kala Sarpa Yoga
+      const rLon = G.Rahu.lon, kLon = G.Ketu.lon;
+      const arcRK = p => norm360(p.lon - rLon);
+      const spanRK = norm360(kLon - rLon); // ~180°
+      const allOneSide1 = phys7.every(p => arcRK(p) > 0 && arcRK(p) < spanRK);
+      const allOneSide2 = phys7.every(p => arcRK(p) > spanRK && arcRK(p) < 360);
+      const isKalaSarpa = allOneSide1 || allOneSide2;
+      doshaSummary.push({
+        name: "Kala Sarpa Yoga",
+        present: isKalaSarpa,
+        formed: isKalaSarpa
+          ? `All 7 physical planets (Sun–Saturn) are hemmed on one side between Rahu (${G.Rahu.signName}) and Ketu (${G.Ketu.signName}).`
+          : `Planets are distributed on both sides of the Rahu–Ketu axis.`,
+        effect: "Produces intense karmic focus, sudden rises and falls, and driven ambition."
+      });
+      if (isKalaSarpa) addYoga("Kala Sarpa Yoga", "Dosha", `All 7 physical planets are hemmed on one side between Rahu (${G.Rahu.signName}) and Ketu (${G.Ketu.signName}).`, "Produces intense karmic focus, sudden rises and falls, and driven ambition.", true);
+
+      // 3. Pitru Dosha
+      const lord9 = G[houseLord(9)];
+      const pitruHouses = [1, 5, 9, 10];
+      const sunAfflicted = pitruHouses.includes(G.Sun.d1House) && (isConjunct(G.Sun, G.Rahu) || isConjunct(G.Sun, G.Ketu) || isConjunct(G.Sun, G.Saturn));
+      const l9Afflicted = pitruHouses.includes(lord9.d1House) && (isConjunct(lord9, G.Rahu) || isConjunct(lord9, G.Ketu) || isConjunct(lord9, G.Saturn));
+      const isPitru = sunAfflicted || l9Afflicted;
+      doshaSummary.push({
+        name: "Pitru Dosha",
+        present: isPitru,
+        formed: isPitru
+          ? `Sun or 9th Lord (${lord9.name}) is conjunct Rahu, Ketu, or Saturn in a key house (1, 5, 9, or 10).`
+          : `Neither Sun nor 9th Lord (${lord9.name}) is conjunct Rahu/Ketu/Saturn in houses 1, 5, 9, or 10.`,
+        effect: "Indicates ancestral obligations, early friction with father/mentors, and growth through service."
+      });
+      if (isPitru) addYoga("Pitru Dosha", "Dosha", `Sun or 9th Lord (${lord9.name}) is conjunct Rahu, Ketu, or Saturn in House 1, 5, 9, or 10.`, "Indicates ancestral obligations, early friction with father/mentors, and growth through service.", true);
+
+      // 4. Grahan (Eclipse) Yoga
+      const isGrahan = isConjunct(G.Sun, G.Rahu) || isConjunct(G.Sun, G.Ketu) || isConjunct(G.Moon, G.Rahu) || isConjunct(G.Moon, G.Ketu);
+      doshaSummary.push({
+        name: "Grahan (Eclipse) Yoga",
+        present: isGrahan,
+        formed: isGrahan
+          ? `Sun or Moon is conjunct Rahu or Ketu in the same sign/house.`
+          : `Neither Sun nor Moon is conjunct Rahu or Ketu.`,
+        effect: "Causes periodic identity or emotional eclipses that push the native toward deep self-mastery."
+      });
+      if (isGrahan) addYoga("Grahan (Eclipse) Yoga", "Dosha", "Sun or Moon is conjunct Rahu or Ketu in the same sign.", "Causes periodic identity or emotional eclipses that push the native toward deep self-mastery.", true);
+
+      // 5. Angaraka Yoga
+      const isAngaraka = isConjunct(G.Mars, G.Rahu) || isConjunct(G.Mars, G.Ketu);
+      doshaSummary.push({
+        name: "Angaraka Yoga",
+        present: isAngaraka,
+        formed: isAngaraka ? `Mars is conjunct ${isConjunct(G.Mars, G.Rahu) ? 'Rahu' : 'Ketu'} in House ${G.Mars.d1House} (${G.Mars.signName}).` : "Mars is not conjunct Rahu or Ketu.",
+        effect: "Amplifies boldness, technical innovation, and competitive energy, requiring control over impulsiveness."
+      });
+      if (isAngaraka) addYoga("Angaraka Yoga", "Dosha", `Mars is conjunct ${isConjunct(G.Mars, G.Rahu) ? 'Rahu' : 'Ketu'} in House ${G.Mars.d1House}.`, "Amplifies boldness, technical innovation, and competitive energy, requiring control over impulsiveness.", true);
+
+      // 6. Shrapit Yoga
+      const isShrapit = isConjunct(G.Saturn, G.Rahu);
+      doshaSummary.push({
+        name: "Shrapit Yoga",
+        present: isShrapit,
+        formed: isShrapit ? `Saturn and Rahu are conjunct in House ${G.Saturn.d1House} (${G.Saturn.signName}).` : "Saturn and Rahu are not conjunct.",
+        effect: "Demands sustained perseverance through karmic delays, often yielding mastery in technical or investigative work."
+      });
+      if (isShrapit) addYoga("Shrapit Yoga", "Dosha", `Saturn and Rahu are conjunct in House ${G.Saturn.d1House} (${G.Saturn.signName}).`, "Demands sustained perseverance through karmic delays, often yielding mastery in technical or investigative work.", true);
+
+      // --- 1. PANCHA MAHAPURUSHA YOGAS ---
+      if (isOwnOrExalt(G.Mars) && kendras.includes(G.Mars.d1House))
+        addYoga("Ruchaka Yoga", "Pancha Mahapurusha", `Mars is in ${G.Mars.dignity} (${G.Mars.signName}) in Kendra House ${G.Mars.d1House}.`, "Grants courage, physical strength, leadership, military or administrative authority, and victory over rivals.");
+      if (isOwnOrExalt(G.Mercury) && kendras.includes(G.Mercury.d1House))
+        addYoga("Bhadra Yoga", "Pancha Mahapurusha", `Mercury is in ${G.Mercury.dignity} (${G.Mercury.signName}) in Kendra House ${G.Mercury.d1House}.`, "Bestows sharp intellect, eloquence, business acumen, wit, and success in writing, teaching, or commerce.");
+      if (isOwnOrExalt(G.Jupiter) && kendras.includes(G.Jupiter.d1House))
+        addYoga("Hamsa Yoga", "Pancha Mahapurusha", `Jupiter is in ${G.Jupiter.dignity} (${G.Jupiter.signName}) in Kendra House ${G.Jupiter.d1House}.`, "Confers wisdom, righteousness, spiritual inclination, respect from leaders, and a virtuous reputation.");
+      if (isOwnOrExalt(G.Venus) && kendras.includes(G.Venus.d1House))
+        addYoga("Malavya Yoga", "Pancha Mahapurusha", `Venus is in ${G.Venus.dignity} (${G.Venus.signName}) in Kendra House ${G.Venus.d1House}.`, "Brings artistic talent, physical charm, domestic happiness, luxury, vehicles, and wealth.");
+      if (isOwnOrExalt(G.Saturn) && kendras.includes(G.Saturn.d1House))
+        addYoga("Sasa Yoga", "Pancha Mahapurusha", `Saturn is in ${G.Saturn.dignity} (${G.Saturn.signName}) in Kendra House ${G.Saturn.d1House}.`, "Produces disciplined leadership, political or organizational power, longevity, and authority over large groups.");
+
+      // --- 2. RAJA & VIPARITA RAJA YOGAS ---
+      const l1 = G[houseLord(1)], l4 = G[houseLord(4)], l5 = G[houseLord(5)], l6 = G[houseLord(6)],
+            l7 = G[houseLord(7)], l8 = G[houseLord(8)], l9 = G[houseLord(9)], l10 = G[houseLord(10)], l12 = G[houseLord(12)];
+
+      if (l9.name !== l10.name && isLinked(l9, l10))
+        addYoga("Dharma Karmadhipati Yoga", "Raja Yoga", `9th Lord (${l9.name}) and 10th Lord (${l10.name}) are linked by conjunction, mutual 7th aspect, or exchange.`, "Grants high professional rank, luck in career endeavors, and public recognition.");
+
+      const yogakaraka = phys7.find(p => p.lordOf.some(h => [4,7,10].includes(h)) && p.lordOf.some(h => [5,9].includes(h)));
+      if (yogakaraka)
+        addYoga("Yogakaraka Raja Yoga", "Raja Yoga", `${yogakaraka.name} owns both a Kendra and a Trikona (Houses ${yogakaraka.lordOf.join(" & ")}).`, "Acts as a primary engine for prosperity, status, and rise in life during its dasha.");
+
+      // General Raja Yoga (Kendra + Trikona lord linked)
+      const kLords = [l1, l4, l7, l10], tLords = [l5, l9];
+      for (const kl of kLords) {
+        for (const tl of tLords) {
+          if (kl.name !== tl.name && !(kl.name === l10.name && tl.name === l9.name) && isLinked(kl, tl)) {
+            addYoga("Raja Yoga", "Raja Yoga", `Kendra Lord ${kl.name} and Trikona Lord ${tl.name} are linked in the chart.`, "Elevates status, brings career breakthroughs, fame, and material success.");
+            break;
+          }
+        }
+      }
+
+      if (dusthanas.includes(l6.d1House))
+        addYoga("Harsha Yoga (Viparita Raja Yoga)", "Viparita Raja", `6th Lord (${l6.name}) is placed in Dusthana House ${l6.d1House}.`, "Grants resilience, strong health, protection from enemies, and triumph after struggle.");
+      if (dusthanas.includes(l8.d1House))
+        addYoga("Sarala Yoga (Viparita Raja Yoga)", "Viparita Raja", `8th Lord (${l8.name}) is placed in Dusthana House ${l8.d1House}.`, "Confers fearlessness, longevity, occult or research insight, and unexpected gains through crises.");
+      if (dusthanas.includes(l12.d1House))
+        addYoga("Vimala Yoga (Viparita Raja Yoga)", "Viparita Raja", `12th Lord (${l12.name}) is placed in Dusthana House ${l12.d1House}.`, "Promotes independence, frugal wisdom, spiritual growth, and peace of mind.");
+
+      // Neechabhanga Raja Yoga
+      phys7.filter(p => p.dignity === "Debilitated").forEach(dp => {
+        const disp = G[dp.signLord];
+        const exaltPlanet = phys7.find(x => PLANET_META[x.name].exaltSign === dp.signIdx);
+        const r1 = kendras.includes(disp.d1House) || inKendraFrom(G.Moon.d1House, disp.d1House);
+        const r2 = exaltPlanet && (kendras.includes(exaltPlanet.d1House) || inKendraFrom(G.Moon.d1House, exaltPlanet.d1House));
+        const r4 = isExchange(dp, disp);
+        if (r1 || r2 || r4) {
+          addYoga("Neechabhanga Raja Yoga", "Raja Yoga", `Debilitated ${dp.name} in ${dp.signName} receives cancellation via ${r4 ? 'sign exchange with ' + disp.name : (r1 ? 'dispositor ' + disp.name + ' in Kendra' : exaltPlanet.name + ' in Kendra')}.`, "Reverses initial setbacks into major rise, resilience, and eventual high status.");
+        }
+      });
+
+      // --- 3. LUNAR YOGAS ---
+      if (inKendraFrom(G.Moon.d1House, G.Jupiter.d1House))
+        addYoga("Gaja Kesari Yoga", "Lunar Yoga", `Jupiter (House ${G.Jupiter.d1House}) is in a Kendra (${dist(G.Moon.d1House, G.Jupiter.d1House)}th) from Moon (House ${G.Moon.d1House}).`, "Bestows generosity, intelligence, enduring reputation, good counsel, and societal respect.");
+
+      const nonSunNodes = ["Mars","Mercury","Jupiter","Venus","Saturn"].map(n => G[n]);
+      const in2FromMoon = nonSunNodes.filter(p => dist(G.Moon.d1House, p.d1House) === 2);
+      const in12FromMoon = nonSunNodes.filter(p => dist(G.Moon.d1House, p.d1House) === 12);
+      if (in2FromMoon.length && in12FromMoon.length)
+        addYoga("Durudhara Yoga", "Lunar Yoga", `Planets occupy both 2nd (${in2FromMoon.map(p=>p.name).join(", ")}) and 12th (${in12FromMoon.map(p=>p.name).join(", ")}) from Moon.`, "Grants abundant wealth, vehicles, generosity, and dependable support from others.");
+      else if (in2FromMoon.length)
+        addYoga("Sunapha Yoga", "Lunar Yoga", `${in2FromMoon.map(p=>p.name).join(", ")} occupy the 2nd house from Moon.`, "Gives self-earned wealth, sharp intelligence, and good reputation.");
+      else if (in12FromMoon.length)
+        addYoga("Anapha Yoga", "Lunar Yoga", `${in12FromMoon.map(p=>p.name).join(", ")} occupy the 12th house from Moon.`, "Brings good health, refined manners, personal dignity, and material comforts.");
+      else {
+        const anyKendra = phys7.some(p => p.name !== "Moon" && (kendras.includes(p.d1House) || inKendraFrom(G.Moon.d1House, p.d1House)));
+        if (!anyKendra)
+          addYoga("Kemadruma Yoga", "Lunar Yoga", "No planets (other than Sun/nodes) in 2nd or 12th from Moon, and no planets in Kendras from Lagna/Moon.", "Can cause feelings of isolation, emotional fluctuations, or financial struggle unless cancelled.", true);
+      }
+
+      if (isConjunct(G.Moon, G.Mars) || isMutual7(G.Moon, G.Mars))
+        addYoga("Chandra–Mangala Yoga", "Lunar Yoga", `Moon (House ${G.Moon.d1House}) and Mars (House ${G.Mars.d1House}) are ${isConjunct(G.Moon, G.Mars) ? 'conjunct' : 'in mutual 7th houses'}.`, "Drives financial ambition, bold enterprise, and earning capacity, though sometimes with emotional intensity.");
+
+      const adhiBenefics = benefics.map(n => G[n]).filter(p => [6,7,8].includes(dist(G.Moon.d1House, p.d1House)));
+      if (adhiBenefics.length >= 2)
+        addYoga("Adhi Yoga (Lunar)", "Lunar Yoga", `Natural benefics (${adhiBenefics.map(p=>p.name).join(", ")}) occupy the 6th, 7th, or 8th from Moon.`, "Confers leadership, trustworthiness, comfort, and authority over subordinates.");
+
+      if ([6,8,12].includes(dist(G.Jupiter.d1House, G.Moon.d1House)) && !kendras.includes(G.Jupiter.d1House))
+        addYoga("Shakata Yoga", "Lunar Yoga", `Moon is in the ${dist(G.Jupiter.d1House, G.Moon.d1House)}th house from Jupiter (and Jupiter is not in a Lagna Kendra).`, "Causes periodic ups and downs in fortune, career, and stability, like a turning wheel.", true);
+
+      const h10Planets = Object.values(G).filter(p => p.d1House === 10);
+      if (h10Planets.length > 0 && h10Planets.every(p => benefics.includes(p.name)))
+        addYoga("Amala Yoga", "Lunar Yoga", `Only natural benefics (${h10Planets.map(p=>p.name).join(", ")}) occupy the 10th house from Lagna.`, "Grants lasting fame, ethical conduct, and a spotless professional reputation.");
+
+      // --- 4. SOLAR YOGAS ---
+      const nonMoonNodes = ["Mars","Mercury","Jupiter","Venus","Saturn"].map(n => G[n]);
+      const in2FromSun = nonMoonNodes.filter(p => dist(G.Sun.d1House, p.d1House) === 2);
+      const in12FromSun = nonMoonNodes.filter(p => dist(G.Sun.d1House, p.d1House) === 12);
+      if (in2FromSun.length && in12FromSun.length)
+        addYoga("Ubhayachari Yoga", "Solar Yoga", `Planets occupy both 2nd (${in2FromSun.map(p=>p.name).join(", ")}) and 12th (${in12FromSun.map(p=>p.name).join(", ")}) from Sun.`, "Confers royal bearing, eloquence, balanced judgment, and broad success.");
+      else if (in2FromSun.length)
+        addYoga("Veshi Yoga", "Solar Yoga", `${in2FromSun.map(p=>p.name).join(", ")} occupy the 2nd house from Sun.`, "Bestows balanced temperament, truthfulness, steady focus, and modest prosperity.");
+      else if (in12FromSun.length)
+        addYoga("Voshi Yoga", "Solar Yoga", `${in12FromSun.map(p=>p.name).join(", ")} occupy the 12th house from Sun.`, "Gives technical skill, strong memory, charitable nature, and independence.");
+
+      if (isConjunct(G.Sun, G.Mercury))
+        addYoga("Budhaditya Yoga", "Solar Yoga", `Sun and Mercury are conjunct in House ${G.Sun.d1House} (${G.Sun.signName}).`, "Sharpens analytical intelligence, communication skill, and administrative aptitude.");
+
+      // --- 5. WEALTH, LEARNING & STATUS YOGAS ---
+      const l2 = G[houseLord(2)], l11 = G[houseLord(11)];
+      if (l2.name !== l11.name && isLinked(l2, l11))
+        addYoga("Dhana Yoga", "Wealth Yoga", `2nd Lord (${l2.name}) and 11th Lord (${l11.name}) are linked in the chart.`, "Produces strong wealth accumulation, asset growth, and financial security.");
+
+      if (isOwnOrExalt(l9) && (kendras.includes(l9.d1House) || trikonas.includes(l9.d1House)) && isStrong(l1))
+        addYoga("Lakshmi Yoga", "Wealth Yoga", `9th Lord (${l9.name}) is in ${l9.dignity} in House ${l9.d1House}, and Lagna Lord (${l1.name}) is strong.`, "Grants abundance, grace, good fortune, and high social standing.");
+
+      const saraswatiHouses = [1, 2, 4, 5, 7, 9, 10];
+      if (saraswatiHouses.includes(G.Jupiter.d1House) && saraswatiHouses.includes(G.Venus.d1House) && saraswatiHouses.includes(G.Mercury.d1House) && isStrong(G.Jupiter))
+        addYoga("Saraswati Yoga", "Learning Yoga", `Jupiter (H${G.Jupiter.d1House}), Venus (H${G.Venus.d1House}), and Mercury (H${G.Mercury.d1House}) occupy Kendras/Trikonas/2nd with Jupiter strong.`, "Confers mastery in arts, literature, scholarship, and poetic or academic acclaim.");
+
+      // Parivartana (Sign Exchange)
+      for (let i = 0; i < phys7.length; i++) {
+        for (let j = i + 1; j < phys7.length; j++) {
+          if (isExchange(phys7[i], phys7[j])) {
+            const pA = phys7[i], pB = phys7[j];
+            const isDusth = pA.lordOf.some(h => dusthanas.includes(h)) || pB.lordOf.some(h => dusthanas.includes(h));
+            if (isDusth)
+              addYoga("Dainya Parivartana Yoga", "Parivartana", `${pA.name} and ${pB.name} exchange signs involving a Dusthana house.`, "Introduces complications, sudden disruptions, or instability in the houses involved.", true);
+            else
+              addYoga("Maha Parivartana Yoga", "Parivartana", `${pA.name} (${pA.signName}) and ${pB.name} (${pB.signName}) mutually exchange signs.`, "Creates powerful mutual reinforcement of wealth, status, and life achievements.");
+          }
+        }
+      }
+
+      if (kendras.every(kh => Object.values(G).some(p => p.d1House === kh)))
+        addYoga("Chatussagara Yoga", "Status Yoga", "All four Kendras (1st, 4th, 7th, and 10th houses) are occupied by planets.", "Brings wide-reaching reputation, active public life, and steady material stability.");
+
+      // --- 6. NABHASA YOGAS (SIGN COUNT & PATTERN) ---
+      const distinctSigns = new Set(phys7.map(p => p.signIdx)).size;
+      const sankhyaMap = {
+        7: ["Vallaki (Veena) Yoga", "All 7 physical planets are distributed across 7 different signs.", "Bestows love for music, fine arts, dance, social charm, and balanced talents."],
+        6: ["Daama Yoga", "All 7 physical planets are distributed across 6 different signs.", "Produces a charitable, helpful nature, wealthy patrons, and versatile skills."],
+        5: ["Paasha Yoga", "All 7 physical planets are distributed across 5 different signs.", "Indicates strong social ties, family responsibilities, and resourcefulness in acquiring wealth."],
+        4: ["Kedaara Yoga", "All 7 physical planets are distributed across 4 different signs.", "Grants gains from land, agriculture, real estate, and steady practical enterprise."],
+        3: ["Shoola Yoga", "All 7 physical planets are distributed across 3 different signs.", "Creates a sharp, competitive, courageous temperament that earns through persistence."],
+        2: ["Yuga Yoga", "All 7 physical planets are distributed across 2 different signs.", "Indicates unconventional views, potential financial ups and downs, or a non-traditional path."],
+        1: ["Gola Yoga", "All 7 physical planets occupy a single sign.", "Produces intense focus in one area alongside major struggles with balance and worldly stability."]
+      };
+      if (sankhyaMap[distinctSigns]) {
+        const [n, f, e] = sankhyaMap[distinctSigns];
+        addYoga(n, "Nabhasa Yoga", f, e);
+      }
+
+      // --- 7. CLASSICAL CONJUNCTION YOGAS ---
+      if (isConjunct(G.Jupiter, G.Mars) || isMutual7(G.Jupiter, G.Mars))
+        addYoga("Guru–Mangala Yoga", "Conjunction Yoga", `Jupiter and Mars are ${isConjunct(G.Jupiter, G.Mars) ? 'conjunct in House ' + G.Jupiter.d1House : 'in mutual 7th houses'}.`, "Unites principled wisdom with decisive action, favoring engineering, law, surgery, or leadership.");
+      if (isConjunct(G.Jupiter, G.Rahu) || isConjunct(G.Jupiter, G.Ketu))
+        addYoga("Guru–Chandala Yoga", "Conjunction Yoga", `Jupiter is conjunct ${isConjunct(G.Jupiter, G.Rahu) ? 'Rahu' : 'Ketu'} in House ${G.Jupiter.d1House}.`, "Sparks unconventional thinking, questioning of tradition, and innovative or cross-cultural insights.");
+      if (isConjunct(G.Saturn, G.Moon))
+        addYoga("Shani–Chandra (Visha) Yoga", "Conjunction Yoga", `Saturn and Moon are conjunct in House ${G.Moon.d1House} (${G.Moon.signName}).`, "Fosters emotional seriousness, realism, and deep patience, though often accompanied by worry or melancholy.", true);
+      if (isConjunct(G.Mercury, G.Venus))
+        addYoga("Lakshmi–Narayana (Budha–Shukra) Yoga", "Conjunction Yoga", `Mercury and Venus are conjunct in House ${G.Mercury.d1House} (${G.Mercury.signName}).`, "Grants refined wit, artistic flair, financial intelligence, and diplomatic charm.");
+      if (isConjunct(G.Jupiter, G.Venus) || isMutual7(G.Jupiter, G.Venus))
+        addYoga("Guru–Shukra Yoga", "Conjunction Yoga", `Jupiter and Venus are ${isConjunct(G.Jupiter, G.Venus) ? 'conjunct' : 'in mutual 7th houses'}.`, "Combines wisdom and diplomacy, bringing wealth, ethical counsel, and social grace.");
+
+      // --- 8. JAIMINI, SPIRITUAL & VARGOTTAMA YOGAS ---
+      const ak = charaKarakas[0].planet, amk = charaKarakas[1].planet, pk = charaKarakas[4].planet, dk = charaKarakas[6].planet;
+      if (isConjunct(ak, amk) || isMutual7(ak, amk))
+        addYoga("AK–AmK Jaimini Raja Yoga", "Jaimini Yoga", `Atmakaraka (${ak.name}) and Amatyakaraka (${amk.name}) are ${isConjunct(ak, amk) ? 'conjunct' : 'in mutual 1/7 houses'}.`, "Bestows major career advancement, authority, and prominence during their dashas.");
+      if (isConjunct(ak, pk) || isMutual7(ak, pk))
+        addYoga("AK–PK Jaimini Raja Yoga", "Jaimini Yoga", `Atmakaraka (${ak.name}) and Putrakaraka (${pk.name}) are ${isConjunct(ak, pk) ? 'conjunct' : 'in mutual 1/7 houses'}.`, "Grants high status, creative power, strategic wisdom, and institutional leadership.");
+      if (isConjunct(ak, dk) || isMutual7(ak, dk))
+        addYoga("AK–DK Jaimini Raja Yoga", "Jaimini Yoga", `Atmakaraka (${ak.name}) and Darakaraka (${dk.name}) are ${isConjunct(ak, dk) ? 'conjunct' : 'in mutual 1/7 houses'}.`, "Brings rise in fortune through partnerships, public dealings, or spouse's support.");
+
+      // Pravrajya Yoga (4+ planets in one house)
+      for (let h = 1; h <= 12; h++) {
+        const occ = Object.values(G).filter(p => p.d1House === h);
+        if (occ.length >= 4) {
+          addYoga("Pravrajya Yoga (Four-Planet)", "Spiritual Yoga", `${occ.length} planets (${occ.map(p=>p.name).join(", ")}) occupy House ${h}.`, "Directs intense focus toward a single mission, detachment from worldly routines, or ascetic/spiritual pursuits depending on the strongest planet.");
+        }
+      }
+
+      // Vargottama Yoga
+      const vargList = Object.values(G).filter(p => p.isVargottama);
+      if (vargList.length > 0)
+        addYoga("Vargottama Yoga", "Dignity Yoga", `${vargList.map(p => p.name + " (" + p.signName + ")").join(", ")} occupy the exact same sign in both D1 and D9.`, "Gives the planet immense strength, stability, and ability to deliver its highest results.");
+
+      return { doshaSummary, yogas };
+    }
+
+    /* 5. NORTH INDIAN SVG CHART RENDERER (CRISP BLACK PLANET LABELS) */
+    function renderNorthIndianSVG(chartType, data) {
+      const H_POS = {
+        1:{x:200,y:95,sx:200,sy:172}, 2:{x:100,y:44,sx:100,sy:82}, 3:{x:45,y:100,sx:82,sy:102},
+        4:{x:102,y:200,sx:172,sy:202}, 5:{x:45,y:300,sx:82,sy:302}, 6:{x:100,y:358,sx:100,sy:322},
+        7:{x:200,y:305,sx:200,sy:232}, 8:{x:300,y:358,sx:300,sy:322}, 9:{x:355,y:300,sx:318,sy:302},
+        10:{x:298,y:200,sx:228,sy:202}, 11:{x:355,y:100,sx:318,sy:102}, 12:{x:300,y:44,sx:300,sy:82}
+      };
+      const lagnaSign = chartType === "D9" ? data.asc.d9Sign : data.asc.signIdx;
+      const buckets = {}; for (let h = 1; h <= 12; h++) buckets[h] = [];
+      Object.values(data.grahas).forEach(g => {
+        const h = chartType === "D9" ? g.d9House : chartType === "Chalit" ? g.chalitHouse : chartType === "KP" ? g.kpHouse : g.d1House;
+        buckets[h].push(g);
+      });
+
+      let svg = `<svg class="kundali-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="388" height="388" fill="none" stroke="var(--chart-line)" stroke-width="2"/>
+        <line x1="6" y1="6" x2="394" y2="394" stroke="var(--chart-line)" stroke-width="1.3" opacity="0.85"/>
+        <line x1="394" y1="6" x2="6" y2="394" stroke="var(--chart-line)" stroke-width="1.3" opacity="0.85"/>
+        <polygon points="200,6 394,200 200,394 6,200" fill="none" stroke="var(--chart-line)" stroke-width="1.5"/>`;
+
+      const isD1 = chartType === "D1";
+      for (let h = 1; h <= 12; h++) {
+        const pos = H_POS[h], signNum = ((lagnaSign + h - 1) % 12) + 1;
+        svg += `<text x="${pos.sx}" y="${pos.sy}" text-anchor="middle" stroke="none" font-size="11" font-weight="600">${signNum}</text>`;
+        if (h === 1) svg += `<text x="200" y="42" text-anchor="middle" stroke="none" font-size="11" font-weight="700">Asc ${formatDegShort(data.asc.degInSign)}</text>`;
+        const list = buckets[h], cols = list.length > 3 ? 2 : 1;
+        list.forEach((g, idx) => {
+          const row = Math.floor(idx / cols), col = idx % cols, totalRows = Math.ceil(list.length / cols);
+          const px = pos.x + (cols === 2 ? (col === 0 ? -24 : 24) : 0), py = pos.y + (row - (totalRows - 1) / 2) * 16;
+          const tag = `${g.abbr}${(g.isRetro && g.name !== "Rahu" && g.name !== "Ketu") ? '(R)' : ''}${g.isCombust ? '*' : ''}${(chartType === 'Chalit' && g.chalitHouse !== g.d1House) ? '↕' : ''} ${Math.floor(g.degInSign)}°`;
+          const cls = isD1 ? 'planet-click' : 'planet-static';
+          svg += `<text class="${cls}" ${isD1 ? `data-planet="${g.name}"` : ''} x="${px}" y="${py}" text-anchor="middle" stroke="none" font-size="11.5" font-weight="700">${tag}</text>`;
+        });
+      }
+      return svg + `</svg>`;
+    }
+
+    /* 6. UI RENDERERS */
+    let currentData = null, activeChart = "D1";
+    const digClass = d => d === "Exalted" ? "b-exalt" : d === "Debilitated" ? "b-debil" : (d === "Own Sign" || d === "Mooltrikona") ? "b-own" : d === "Friendly" ? "b-friend" : d === "Enemy" ? "b-enemy" : "b-neutral";
+
+    function renderAll(data) {
+      currentData = data;
+      document.getElementById("inputSection").classList.add("hidden");
+      document.getElementById("resultSection").classList.remove("hidden");
+      document.getElementById("resName").textContent = `${data.input.fullName} (${data.input.gender})`;
+      document.getElementById("resMeta").textContent = `${data.input.dob} • ${data.input.tob} IST • ${data.input.city}${data.input.state ? ', ' + data.input.state : ''} (${data.input.lat.toFixed(4)}°N, ${data.input.lon.toFixed(4)}°E)`;
+      document.getElementById("resCalcTime").textContent = `Calculated: ${data.calcTimestamp} • Nodes: ${data.settings.nodeType === 'true' ? 'True' : 'Mean'} • Reference Date: ${data.settings.refDateStr}`;
+      document.getElementById("ayanamsaBadge").textContent = `Lahiri Ayanamsa: ${formatDMS(data.lahiriAyan)}`;
+
+      // Overview
+      const moon = data.grahas.Moon, ll = data.grahas[data.asc.lord], rl = data.grahas[moon.signLord], nl = data.grahas[moon.nakLord];
+      const md = data.dasha.currentMD, ad = data.dasha.currentAD;
+      document.getElementById("coreSummaryGrid").innerHTML = [
+        ["Lagna (Ascendant)", `${data.asc.signName} (${data.asc.signHi})`, `${formatDegShort(data.asc.degInSign)} • Lord: ${data.asc.lord}`],
+        ["Moon Rashi", `${moon.signName} (${moon.signHi})`, `${formatDegShort(moon.degInSign)} • Lord: ${moon.signLord}`],
+        ["Janma Nakshatra", `${moon.nakName} (Pada ${moon.pada})`, `Nakshatra Lord: ${moon.nakLord}`],
+        ["Lagna Lord", `${ll.name} — House ${ll.d1House}`, `Placed in ${ll.signName} (${ll.dignity})`],
+        ["Moon Sign Lord", `${rl.name} — House ${rl.d1House}`, `Placed in ${rl.signName} (${rl.dignity})`],
+        ["Nakshatra Lord", `${nl.name} — House ${nl.d1House}`, `Placed in ${nl.signName} (${nl.dignity})`],
+        ["Current Mahadasha", `${md.lord} Mahadasha`, `${formatDateIST(jdToDateIST(md.startJD))} – ${formatDateIST(jdToDateIST(md.endJD))}`],
+        ["Current Antardasha", `${md.lord} – ${ad.lord}`, `${formatDateIST(jdToDateIST(ad.startJD))} – ${formatDateIST(jdToDateIST(ad.endJD))}`]
+      ].map(([l, v, n]) => `<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-value">${v}</div><div class="stat-note">${n}</div></div>`).join("");
+
+      document.getElementById("panchangStrip").innerHTML = `
+        <div class="panchang-item"><strong>Vara:</strong> ${data.panchang.vara}</div>
+        <div class="panchang-item"><strong>Tithi:</strong> ${data.panchang.tithi}</div>
+        <div class="panchang-item"><strong>Nakshatra:</strong> ${moon.nakName} (Pada ${moon.pada})</div>
+        <div class="panchang-item"><strong>Yoga:</strong> ${data.panchang.yoga}</div>`;
+
+      document.getElementById("janmaNakCard").innerHTML = `
+        <div class="stat-label">Janma Nakshatra Reading — ${moon.nakName} (Pada ${moon.pada})</div>
+        <div class="stat-note" style="margin-top:0.4rem;">${NAKSHATRA_READINGS[moon.nakName] || ""}</div>`;
+
+      renderChart(activeChart);
+
+      // Grahas
+      const list = Object.values(data.grahas);
+      const tbody = document.querySelector("#grahaTable tbody");
+      tbody.innerHTML = list.map(g => `
+        <tr style="cursor:pointer;" data-planet="${g.name}">
+          <td><strong>${g.name}</strong><div style="font-size:0.74rem; color:var(--text-secondary);">${g.lordOf.length ? 'Lord: ' + g.lordOf.join(',') : 'Chhaya Graha'}</div></td>
+          <td>${g.signName} <span style="color:var(--text-secondary); font-size:0.78rem;">(${g.signLord})</span></td>
+          <td><strong>${g.d1House}</strong> ${g.chalitHouse !== g.d1House ? `<span style="color:var(--accent-color);">(Chalit: ${g.chalitHouse})</span>` : ''}</td>
+          <td style="white-space:nowrap;">${formatDMS(g.degInSign)}</td>
+          <td>${g.nakName} (P${g.pada})<div style="font-size:0.74rem; color:var(--text-secondary);">Lord: ${g.nakLord}</div></td>
+          <td>
+            <span class="badge ${digClass(g.dignity)}">${g.dignity}</span>
+            <span class="badge ${g.isRetro ? 'b-retro' : 'b-neutral'}">${g.isRetro ? 'Retrograde' : 'Direct'}</span>
+            ${g.isCombust ? `<span class="badge b-combust">Combust</span>` : ''}
+            ${g.isVargottama ? `<span class="badge b-varg">Vargottama</span>` : ''}
+            ${g.isSandhi ? `<span class="badge b-sandhi">Sandhi</span>` : ''}
+          </td>
+        </tr>`).join("");
+      tbody.querySelectorAll("tr").forEach(tr => tr.addEventListener("click", () => openPlanetModal(tr.dataset.planet)));
+
+      document.getElementById("grahaReadings").innerHTML = list.map(g => `
+        <div class="stat-card" style="margin-bottom:0.85rem;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <strong style="color:var(--accent-color); font-size:1rem;">${g.name} in ${g.signName} • House ${g.d1House}</strong>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">D9: ${SIGNS[g.d9Sign].name} • KP Sub: ${g.kpSubs.subLord}</span>
+          </div>
+          <div class="stat-note">${getFullPlanetReading(g)}</div>
+        </div>`).join("");
+
+      // Conjunctions
+      document.getElementById("conjunctionList").innerHTML = data.conjunctions.length
+        ? data.conjunctions.map(c => `
+            <div class="stat-card" style="margin-bottom:0.85rem;">
+              <strong style="color:var(--accent-color); font-size:1rem;">${c.p1} Conjunct ${c.p2} — House ${c.house} (${c.sign})</strong>
+              <div class="stat-note" style="margin-top:0.4rem;">${c.text}</div>
+            </div>`).join("")
+        : `<p class="stat-note">No two Vedic grahas are conjunct in the same house/sign in this chart.</p>`;
+
+      // Yogas & Doshas
+      const { doshaSummary, yogas } = data.yogaResults;
+      document.getElementById("doshaSummaryGrid").innerHTML = doshaSummary.map(d => `
+        <div class="stat-card" style="border-left: 4px solid ${d.present ? '#c62828' : '#2e7d32'};">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+            <strong style="font-size:0.95rem; color:var(--text-primary);">${d.name}</strong>
+            <span class="badge ${d.present ? 'b-debil' : 'b-exalt'}">${d.present ? 'Present' : 'Not Present'}</span>
+          </div>
+          <div class="stat-note" style="font-size:0.82rem;"><strong>Formation:</strong> ${d.formed}</div>
+          ${d.present ? `<div class="stat-note" style="font-size:0.82rem; margin-top:4px;"><strong>Effect:</strong> ${d.effect}</div>` : ''}
+        </div>`).join("");
+
+      document.getElementById("yogaCountBadge").textContent = `${yogas.length} Yogas / Doshas Formed`;
+      document.getElementById("yogaList").innerHTML = yogas.length
+        ? yogas.map(y => `
+            <div class="stat-card">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                <strong style="color:${y.isDosha ? '#c62828' : 'var(--accent-color)'}; font-size:1.02rem;">${y.name}</strong>
+                <span class="badge ${y.isDosha ? 'b-debil' : 'b-own'}">${y.category}</span>
+              </div>
+              <div class="stat-note"><strong>How it is formed:</strong> ${y.formed}</div>
+              <div class="stat-note" style="margin-top:4px;"><strong>What it does:</strong> ${y.effect}</div>
+            </div>`).join("")
+        : `<p class="stat-note">No major classical yogas triggered for this chart.</p>`;
+
+      // Karakas
+      document.getElementById("karakaList").innerHTML = data.charaKarakas.map((k, idx) => `
+        <div class="karaka-card">
+          <div class="karaka-rank"><span>#${idx+1}</span><span style="font-size:0.68rem;">${k.code}</span></div>
+          <div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
+              <strong style="color:var(--accent-color); font-size:1rem;">${k.name} (${k.code}) — ${k.planet.name}</strong>
+              <span class="badge b-own">${formatDMS(k.planet.degInSign)} in ${k.planet.signName} (House ${k.planet.d1House})</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin:3px 0;">${k.role}</div>
+            <div class="stat-note">${KARAKA_TEXT[k.code][k.planet.name]}</div>
+          </div>
+        </div>`).join("");
+
+      // Aspects (Purely calculated, no predictions)
+      document.getElementById("aspectRuleNote").textContent = "Calculated Parashari Drishti";
+      document.querySelector("#aspectListTable tbody").innerHTML = data.aspectsFlat.map(a => `
+        <tr>
+          <td><strong>${a.planet.name}</strong></td>
+          <td>House ${a.fromHouse}</td>
+          <td>${a.aspectType}</td>
+          <td>House ${a.targetHouse}</td>
+          <td>${a.targetSign.name} (${a.targetSign.hi})</td>
+        </tr>`).join("");
+      document.querySelector("#aspectMatrixTable tbody").innerHTML = data.houseAspectMatrix.map(row => `
+        <tr>
+          <td><strong>House ${row.house}</strong></td>
+          <td>${row.sign.name}</td>
+          <td>${row.occupants.length ? row.occupants.map(p => `<strong>${p.name}</strong>`).join(", ") : '<span style="color:var(--text-secondary);">Empty</span>'}</td>
+          <td>${row.aspects.length ? row.aspects.map(a => `<span class="badge b-neutral">${a.from.name} (${a.type})</span>`).join("") : '<span style="color:var(--text-secondary);">None</span>'}</td>
+        </tr>`).join("");
+
+      // Dasha
+      const { currentMD, currentAD, currentPD, mahadashas, birthBalanceYears, birthLord } = data.dasha;
+      const refJD = data.settings.refJD;
+      document.getElementById("dashaRefLabel").textContent = `Reference: ${data.settings.refDateStr} • Birth Balance: ${birthLord} (${birthBalanceYears.toFixed(2)} yrs)`;
+      const makeDashaCard = (title, obj, level) => {
+        const pct = Math.max(0, Math.min(100, ((refJD - obj.startJD) / Math.max(1, obj.endJD - obj.startJD)) * 100));
+        const remDays = Math.max(0, Math.round(obj.endJD - refJD));
+        return `<div class="stat-card" style="margin-bottom:0.75rem;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <span class="stat-label">${title}</span>
+            <span style="font-size:0.8rem; color:var(--accent-color); font-weight:600;">Remaining: ${Math.floor(remDays/365.25)}y ${Math.floor((remDays%365.25)/30.44)}m ${Math.floor(remDays%30.44)}d</span>
+          </div>
+          <div class="stat-value">${obj.lord} ${level}</div>
+          <div style="font-size:0.82rem; color:var(--text-secondary);">${formatDateIST(jdToDateIST(obj.startJD))} → ${formatDateIST(jdToDateIST(obj.endJD))} (${pct.toFixed(1)}% elapsed)</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      };
+      document.getElementById("currentDashaDash").innerHTML = makeDashaCard("Current Mahadasha", currentMD, "Mahadasha") + makeDashaCard("Current Antardasha", currentAD, "Antardasha") + makeDashaCard("Current Pratyantardasha", currentPD, "Pratyantardasha");
+
+      const exp = document.getElementById("dashaExplorer");
+      exp.innerHTML = mahadashas.map((m, mIdx) => `
+        <div class="dasha-acc ${m.isCurrent ? 'open' : ''}">
+          <div class="dasha-acc-head ${m.isCurrent ? 'current' : ''}">
+            <span>${m.lord} Mahadasha (${m.years} yrs) ${m.isCurrent ? '<span class="badge b-own">Current</span>' : ''}</span>
+            <span style="font-size:0.82rem; color:var(--text-secondary);">${formatDateIST(jdToDateIST(m.startJD))} – ${formatDateIST(jdToDateIST(m.endJD))}</span>
+          </div>
+          <div class="dasha-acc-body">
+            <div class="ad-grid">
+              ${m.antardashas.map((a, aIdx) => `<div class="ad-card ${a.isCurrent ? 'current' : ''}" data-md="${mIdx}" data-ad="${aIdx}"><strong>${m.lord} – ${a.lord}</strong> ${a.isCurrent ? '✦' : ''}<div style="color:var(--text-secondary); font-size:0.76rem;">${formatDateIST(jdToDateIST(a.startJD))} – ${formatDateIST(jdToDateIST(a.endJD))}</div></div>`).join("")}
+            </div>
+            <div class="pd-box hidden" id="pdBox_${mIdx}"></div>
+          </div>
+        </div>`).join("");
+      exp.querySelectorAll(".dasha-acc-head").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
+      exp.querySelectorAll(".ad-card").forEach(c => c.addEventListener("click", () => {
+        const m = mahadashas[Number(c.dataset.md)], a = m.antardashas[Number(c.dataset.ad)];
+        const box = document.getElementById(`pdBox_${c.dataset.md}`);
+        box.classList.remove("hidden");
+        box.innerHTML = `<div style="font-size:0.84rem; color:var(--accent-color); font-weight:700; margin-bottom:8px;">Pratyantardashas in ${m.lord} – ${a.lord}:</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:6px; font-size:0.78rem;">
+            ${a.pratyantardashas.map(p => `<div style="padding:6px 8px; border-radius:4px; border:1px solid ${p.isCurrent ? 'var(--accent-color)' : 'var(--card-border)'}; background:${p.isCurrent ? 'var(--accent-glow)' : 'transparent'};"><strong>${p.lord}</strong> ${p.isCurrent ? '✦' : ''}<br><span style="color:var(--text-secondary);">${formatDateIST(jdToDateIST(p.startJD))} – ${formatDateIST(jdToDateIST(p.endJD))}</span></div>`).join("")}
+          </div>`;
+      }));
+
+      // Sade Sati
+      const ss = data.sadeSati;
+      document.getElementById("saturnTransitBadge").textContent = `Saturn Transit: ${ss.curSatSign.name} (${ss.curSatSign.hi})`;
+      document.getElementById("sadeSatiDash").innerHTML = `
+        <div class="summary-grid">
+          <div class="stat-card"><div class="stat-label">Sade Sati Status</div><div class="stat-value">${ss.currentStatus}</div><div class="stat-note">${ss.currentPhase}</div></div>
+          <div class="stat-card"><div class="stat-label">Shani Dhaiya</div><div class="stat-value" style="font-size:1rem;">${ss.dhaiyaStatus}</div><div class="stat-note">4th or 8th from Natal Moon</div></div>
+          <div class="stat-card"><div class="stat-label">Moon vs Transit Saturn</div><div class="stat-value" style="font-size:1rem;">Moon: ${ss.moonSign.name} • Saturn: ${ss.curSatSign.name}</div><div class="stat-note">Reference Date: ${data.settings.refDateStr}</div></div>
+        </div>
+        <h3 style="color:var(--accent-color); font-size:1rem; margin-bottom:0.6rem;">All Sade Sati Phases (90-Year Transit Scan)</h3>
+        <div class="table-wrap">
+          <table class="k-table">
+            <thead><tr><th>Phase</th><th>Saturn Sign</th><th>Start Date</th><th>End Date</th><th>Status</th></tr></thead>
+            <tbody>${ss.sadeSatiPeriods.map(p => `<tr style="${p.isCurrent ? 'background:var(--accent-glow);' : ''}"><td><strong>${p.phase}</strong></td><td>${SIGNS[p.sign].name}</td><td>${formatDateIST(jdToDateIST(p.startJD))}</td><td>${formatDateIST(jdToDateIST(p.endJD))}</td><td>${p.isCurrent ? '<span class="badge b-combust">Active Now</span>' : (p.endJD < refJD ? 'Past' : 'Upcoming')}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>`;
+
+      // Traditional Remedies (Current MD Lord, Lagna Lord, plus any Debilitated / Combust planets)
+      const remPlanets = new Set([md.lord, data.asc.lord]);
+      list.forEach(g => { if (g.dignity === "Debilitated" || g.isCombust) remPlanets.add(g.name); });
+      document.getElementById("remediesDash").innerHTML = Array.from(remPlanets).map(pName => {
+        const g = data.grahas[pName];
+        const reason = [];
+        if (pName === md.lord) reason.push("Current Mahadasha Lord");
+        if (pName === data.asc.lord) reason.push("Lagna Lord");
+        if (g.dignity === "Debilitated") reason.push("Debilitated");
+        if (g.isCombust) reason.push("Combust");
+        return `
+          <div class="stat-card" style="margin-bottom:0.85rem;">
+            <strong style="color:var(--accent-color); font-size:1rem;">${pName} Remedies</strong>
+            <span class="badge b-own" style="margin-left:6px;">${reason.join(" • ")}</span>
+            <ol class="remedy-list">${(REMEDIES_DB[pName] || []).map(r => `<li>${r}</li>`).join("")}</ol>
+          </div>`;
+      }).join("");
+    }
+
+    function renderChart(type) {
+      activeChart = type;
+      document.querySelectorAll("#chartTabs .chart-tab").forEach(b => b.classList.toggle("active", b.dataset.chart === type));
+      document.getElementById("chartSvgWrap").innerHTML = renderNorthIndianSVG(type, currentData);
+      const captions = {
+        D1: "D1 Rashi / Lagna Chart • (R) = Retrograde, * = Combust",
+        D9: "D9 Navamsha Chart • Marriage, Dharma & Inner Strength",
+        Chalit: "Bhava Chalit (Equal Midpoint ±15°) • ↕ marks house shift from D1",
+        KP: `KP Chart (Placidus Cusps • ${currentData.settings.kpAyanamsa === 'kp' ? 'KP' : 'Lahiri'} Ayanamsa: ${formatDMS(currentData.kpAyan)})`
+      };
+      document.getElementById("chartCaption").textContent = captions[type];
+
+      const side = document.getElementById("chartSideInfo");
+      if (type === "KP") {
+        side.innerHTML = `<h3 style="color:var(--accent-color); margin-bottom:8px; font-size:1rem;">KP Cusp Significators (Placidus)</h3>
+          <div class="table-wrap"><table class="k-table" style="min-width:340px;"><thead><tr><th>Cusp</th><th>Sign &amp; Deg</th><th>Sign</th><th>Star</th><th>Sub</th></tr></thead><tbody>
+          ${currentData.kpCusps.map(c => `<tr><td><strong>${c.house}</strong></td><td>${c.sign.name} ${formatDegShort(c.lon%30)}</td><td>${c.signLord}</td><td>${c.starLord}</td><td style="color:var(--accent-color); font-weight:700;">${c.subLord}</td></tr>`).join("")}
+          </tbody></table></div>`;
+      } else if (type === "Chalit") {
+        const shifted = Object.values(currentData.grahas).filter(g => g.chalitHouse !== g.d1House);
+        side.innerHTML = `<h3 style="color:var(--accent-color); margin-bottom:8px; font-size:1rem;">D1 vs Bhava Chalit Shifts</h3>` +
+          (shifted.length ? shifted.map(g => `<div class="stat-card" style="margin-bottom:8px;"><strong>${g.name}</strong>: D1 House <strong>${g.d1House}</strong> → Chalit House <strong>${g.chalitHouse}</strong></div>`).join("") : `<div class="stat-card">No planets shifted between D1 and Bhava Chalit houses.</div>`);
+      } else {
+        const varg = Object.values(currentData.grahas).filter(g => g.isVargottama);
+        side.innerHTML = `<div class="stat-card" style="margin-bottom:10px;"><div class="stat-label">Lagna &amp; Navamsha Lagna</div><div class="stat-value" style="font-size:1rem;">D1: ${currentData.asc.signName} • D9: ${SIGNS[currentData.asc.d9Sign].name}</div></div>
+          <div class="stat-card"><div class="stat-label">Vargottama Planets (Same Sign in D1 &amp; D9)</div><div style="margin-top:6px;">${varg.length ? varg.map(g => `<span class="badge b-varg">${g.name} (${g.signName})</span>`).join("") : '<span style="font-size:0.84rem; color:var(--text-secondary);">None in this chart.</span>'}</div></div>`;
+      }
+      const hint = document.getElementById("chartClickHint");
+      if (hint) hint.textContent = type === "D1" ? "Click any planet in D1 for full reading" : "Switch to D1 to click planets for full reading";
+      if (type === "D1") {
+        document.querySelectorAll("#chartSvgWrap .planet-click").forEach(el => el.addEventListener("click", () => openPlanetModal(el.dataset.planet)));
+      }
+    }
+
+    function openPlanetModal(planetName) {
+      const g = currentData && currentData.grahas[planetName];
+      if (!g) return;
+      document.getElementById("modalTitle").textContent = `${g.name} — Complete Placement & Reading`;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="summary-grid" style="grid-template-columns:repeat(2, 1fr);">
+          <div class="stat-card"><div class="stat-label">Zodiac Sign</div><div class="stat-value" style="font-size:1rem;">${g.signName} (${g.signHi})</div></div>
+          <div class="stat-card"><div class="stat-label">Exact Degree</div><div class="stat-value" style="font-size:1rem;">${formatDMS(g.degInSign)}</div></div>
+          <div class="stat-card"><div class="stat-label">D1 / Chalit / D9</div><div class="stat-value" style="font-size:1rem;">H${g.d1House} / H${g.chalitHouse} / ${SIGNS[g.d9Sign].name}</div></div>
+          <div class="stat-card"><div class="stat-label">Nakshatra</div><div class="stat-value" style="font-size:1rem;">${g.nakName} (P${g.pada})</div></div>
+        </div>
+        <div class="stat-card" style="margin-bottom:10px;"><div class="stat-label">KP Significators</div><div class="stat-note">Sign Lord: <strong>${g.kpSubs.signLord}</strong> • Star Lord: <strong>${g.kpSubs.starLord}</strong> • Sub Lord: <strong style="color:var(--accent-color);">${g.kpSubs.subLord}</strong></div></div>
+        <div class="stat-card"><div class="stat-label">Traditional Interpretation</div><div class="stat-note" style="margin-top:0.35rem;">${getFullPlanetReading(g)}</div></div>`;
+      document.getElementById("planetModal").classList.add("open");
+    }
+
+    /* 7. LIVE CITY SEARCH, DD/MM/YYYY AUTO-FORMAT & FORM HANDLERS */
+    const dobInput = document.getElementById("dob"), refDateInput = document.getElementById("refDate");
+    autoFormatDateInput(dobInput);
+    autoFormatDateInput(refDateInput);
+
+    const today = new Date();
+    const todayDDMMYYYY = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+    refDateInput.value = todayDDMMYYYY;
+
+    const citySearch = document.getElementById("citySearch"), cityDropdown = document.getElementById("cityDropdown");
+    const stateInput = document.getElementById("stateInput"), latInput = document.getElementById("latInput"), lonInput = document.getElementById("lonInput");
+    const globalMsg = document.getElementById("globalMsg");
+
+    function showMsg(text, isError) {
+      globalMsg.textContent = text;
+      globalMsg.className = `msg-banner show ${isError ? 'msg-error' : 'msg-info'}`;
+      if (!isError) setTimeout(() => globalMsg.classList.remove("show"), 4000);
+    }
+
+    function renderCityOptions(query) {
+      const q = query.trim().toLowerCase();
+      const matches = INDIAN_CITIES.filter(c => c[0].toLowerCase().includes(q) || c[1].toLowerCase().includes(q)).slice(0, 15);
+      if (!matches.length) { cityDropdown.classList.remove("open"); return; }
+      cityDropdown.innerHTML = matches.map(c => `
+        <div class="city-option" data-name="${c[0]}" data-state="${c[1]}" data-lat="${c[2]}" data-lon="${c[3]}">
+          <span><strong>${c[0]}</strong>, ${c[1]}</span>
+          <span class="city-meta">${c[2].toFixed(2)}°N, ${c[3].toFixed(2)}°E</span>
+        </div>`).join("");
+      cityDropdown.classList.add("open");
+      cityDropdown.querySelectorAll(".city-option").forEach(opt => {
+        opt.addEventListener("click", () => {
+          citySearch.value = opt.dataset.name;
+          stateInput.value = opt.dataset.state;
+          latInput.value = opt.dataset.lat;
+          lonInput.value = opt.dataset.lon;
+          cityDropdown.classList.remove("open");
+        });
+      });
+    }
+
+    citySearch.addEventListener("input", () => renderCityOptions(citySearch.value));
+    citySearch.addEventListener("focus", () => renderCityOptions(citySearch.value));
+    document.addEventListener("click", e => {
+      if (!citySearch.contains(e.target) && !cityDropdown.contains(e.target)) cityDropdown.classList.remove("open");
+    });
+
+    function loadRecent() {
+      try {
+        const items = JSON.parse(localStorage.getItem("celestial_recent_charts_v2") || "[]");
+        const wrap = document.getElementById("recentWrap"), list = document.getElementById("recentList");
+        if (!items.length) { wrap.classList.add("hidden"); return; }
+        wrap.classList.remove("hidden");
+        list.innerHTML = items.map((it, idx) => `<button type="button" class="recent-chip" data-idx="${idx}"><span>✦ ${it.fullName}</span><span style="color:var(--text-secondary); font-size:0.75rem;">${it.dob} • ${it.city}</span></button>`).join("");
+        list.querySelectorAll(".recent-chip").forEach(btn => btn.addEventListener("click", () => {
+          const it = items[Number(btn.dataset.idx)];
+          document.getElementById("fullName").value = it.fullName;
+          document.getElementById("gender").value = it.gender;
+          dobInput.value = it.dob;
+          document.getElementById("tob").value = it.tob;
+          citySearch.value = it.city; stateInput.value = it.state || ""; latInput.value = it.lat; lonInput.value = it.lon;
+          document.getElementById("birthForm").requestSubmit();
+        }));
+      } catch (e) {}
+    }
+
+    function saveRecent(input) {
+      try {
+        let items = JSON.parse(localStorage.getItem("celestial_recent_charts_v2") || "[]");
+        items = items.filter(x => !(x.fullName === input.fullName && x.dob === input.dob && x.tob === input.tob));
+        items.unshift(input);
+        localStorage.setItem("celestial_recent_charts_v2", JSON.stringify(items.slice(0, 6)));
+        loadRecent();
+      } catch (e) {}
+    }
+
+    document.getElementById("birthForm").addEventListener("submit", e => {
+      e.preventDefault();
+      globalMsg.classList.remove("show");
+      const fullName = document.getElementById("fullName").value.trim();
+      const gender = document.getElementById("gender").value;
+      const dob = dobInput.value.trim();
+      const tob = document.getElementById("tob").value;
+      const city = citySearch.value.trim(), state = stateInput.value.trim();
+      let lat = parseFloat(latInput.value), lon = parseFloat(lonInput.value);
+
+      if (!fullName) return showMsg("Please enter Full Name.", true);
+      if (!parseDDMMYYYY(dob)) return showMsg("Please enter a valid Date of Birth in DD/MM/YYYY format (e.g., 15/08/1996).", true);
+      if (!tob) return showMsg("Please enter Exact Time of Birth.", true);
+      if (!city) return showMsg("Please select or enter a Birth City.", true);
+
+      if (isNaN(lat) || isNaN(lon)) {
+        const found = INDIAN_CITIES.find(c => c[0].toLowerCase() === city.toLowerCase());
+        if (found) { lat = found[2]; lon = found[3]; latInput.value = lat; lonInput.value = lon; }
+        else return showMsg("City coordinates not found. Please pick a city from the dropdown or enter Latitude & Longitude.", true);
+      }
+
+      const refDateStr = refDateInput.value.trim() || todayDDMMYYYY;
+      const pRef = parseDDMMYYYY(refDateStr) || parseDDMMYYYY(todayDDMMYYYY);
+      const refTimeStr = document.getElementById("refTime").value || "12:00";
+      const [rh, rmin] = refTimeStr.split(":").map(Number);
+
+      const settings = {
+        nodeType: document.getElementById("nodeType").value,
+        nodeAspects: document.getElementById("nodeAspects").value,
+        kpAyanamsa: document.getElementById("kpAyanamsa").value,
+        dashaYearLen: parseFloat(document.getElementById("dashaYearLen").value),
+        sandhiOrb: parseFloat(document.getElementById("sandhiOrb").value) || 1.0,
+        refDateStr, refJD: istToJD(pRef.yr, pRef.mo, pRef.dy, rh || 12, rmin || 0, 0),
+        comb: {
+          Moon: parseFloat(document.getElementById("combMoon").value) || 12,
+          Mars: parseFloat(document.getElementById("combMars").value) || 17,
+          MercD: parseFloat(document.getElementById("combMercD").value) || 14,
+          MercR: parseFloat(document.getElementById("combMercR").value) || 12,
+          Jupiter: parseFloat(document.getElementById("combJup").value) || 11,
+          VenD: parseFloat(document.getElementById("combVenD").value) || 10,
+          VenR: parseFloat(document.getElementById("combVenR").value) || 8,
+          Saturn: parseFloat(document.getElementById("combSat").value) || 15
+        }
+      };
+
+      const input = { fullName, gender, dob, tob, city, state, lat, lon };
+      try {
+        const data = generateKundaliData(input, settings);
+        saveRecent(input);
+        renderAll(data);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        showMsg("Calculation error: " + err.message, true);
+      }
+    });
+
+    document.querySelectorAll("#mainTabs .k-nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mainTabs .k-nav-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("#chartTabs .chart-tab").forEach(btn => btn.addEventListener("click", () => renderChart(btn.dataset.chart)));
+    document.getElementById("editBtn").addEventListener("click", () => {
+      document.getElementById("resultSection").classList.add("hidden");
+      document.getElementById("inputSection").classList.remove("hidden");
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("planetModal").classList.remove("open"));
+    document.getElementById("planetModal").addEventListener("click", e => { if (e.target.id === "planetModal") document.getElementById("planetModal").classList.remove("open"); });
+
+    loadRecent();
+  })();
+  </script>
+</body>
+</html>
